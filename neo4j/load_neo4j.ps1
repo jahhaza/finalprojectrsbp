@@ -15,11 +15,13 @@ $cs = Join-Path $dbms.FullName "bin\cypher-shell.bat"
 $pw = Read-Host "Password instance Neo4j ($User)" -AsSecureString
 $env:NEO4J_PASSWORD = [Runtime.InteropServices.Marshal]::PtrToStringAuto([Runtime.InteropServices.Marshal]::SecureStringToBSTR($pw))
 
-foreach ($f in "pemain_klub_schema", "pemain_klub_data", "pemain_klub_inferensi") {
+foreach ($f in "1_schema", "2_data", "3_inferensi") {
     Write-Host "== Menjalankan $f.cypher"
-    & $cs -a $Uri -u $User --format plain -f (Join-Path $PSScriptRoot "$f.cypher")
+    & $cs -a $Uri -u $User --format plain -f (Join-Path $PSScriptRoot "database_setup\$f.cypher")
     if ($LASTEXITCODE -ne 0) { Write-Host "GAGAL di $f"; exit 1 }
 }
 Write-Host "== Hasil query CQ1 & CQ8"
-& $cs -a $Uri -u $User --format plain -f (Join-Path $PSScriptRoot "pemain_klub_queries.cypher")
+foreach ($q in "CQ1_query", "CQ8a_query", "CQ8b_query", "CQ8c_query", "tambahan_1_inti_gabungan_klub", "tambahan_2_jejaring_rekan") {
+    & $cs -a $Uri -u $User --format plain -f (Join-Path $PSScriptRoot "query\$q.cypher")
+}
 Remove-Item Env:NEO4J_PASSWORD

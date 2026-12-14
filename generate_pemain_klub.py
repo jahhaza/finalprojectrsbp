@@ -2,8 +2,8 @@
 Generator fakta Pemain & Klub (bagian Jahhaza, FP RSBP 2026 - Kelompok 14 dan 15).
 
 Membaca dataset players_data_light-2025_2026.csv lalu menghasilkan:
-  prolog/pemain_klub_facts.pl   -> fakta Prolog (dipakai oleh prolog/pemain_klub.pl)
-  neo4j/pemain_klub_data.cypher -> data pemain-klub untuk Neo4j (MERGE, aman dijalankan ulang)
+  prolog/knowledge_base/1_fakta.pl   -> fakta Prolog (dipakai oleh prolog/knowledge_base/2_rules.pl)
+  neo4j/database_setup/2_data.cypher -> data pemain-klub untuk Neo4j (MERGE, aman dijalankan ulang)
 
 Pemakaian:
   python generate_pemain_klub.py "<path>/players_data_light-2025_2026.csv"
@@ -69,8 +69,8 @@ def main(csv_path):
         raise SystemExit(f"Nama pemain sama dengan nama klub: {bentrok}")
 
     # --- Prolog --------------------------------------------------------------
-    os.makedirs(os.path.join(HERE, "prolog"), exist_ok=True)
-    out = os.path.join(HERE, "prolog", "pemain_klub_facts.pl")
+    os.makedirs(os.path.join(HERE, "prolog", "knowledge_base"), exist_ok=True)
+    out = os.path.join(HERE, "prolog", "knowledge_base", "1_fakta.pl")
     with open(out, "w", encoding="utf-8", newline="\n") as f:
         f.write(":- encoding(utf8).\n")
         f.write("% DIHASILKAN OTOMATIS oleh generate_pemain_klub.py - jangan diedit manual.\n")
@@ -105,8 +105,8 @@ def main(csv_path):
     print("Tulis", out)
 
     # --- Neo4j ---------------------------------------------------------------
-    os.makedirs(os.path.join(HERE, "neo4j"), exist_ok=True)
-    out = os.path.join(HERE, "neo4j", "pemain_klub_data.cypher")
+    os.makedirs(os.path.join(HERE, "neo4j", "database_setup"), exist_ok=True)
+    out = os.path.join(HERE, "neo4j", "database_setup", "2_data.cypher")
 
     def cy(v):
         # Literal Cypher: key map tanpa kutip, string pakai kutip ganda ber-escape.
@@ -120,7 +120,7 @@ def main(csv_path):
 
     with open(out, "w", encoding="utf-8", newline="\n") as f:
         f.write("// DIHASILKAN OTOMATIS oleh generate_pemain_klub.py - jangan diedit manual.\n")
-        f.write("// Jalankan SETELAH pemain_klub_schema.cypher. Semua memakai MERGE: aman dijalankan ulang.\n\n")
+        f.write("// Jalankan SETELAH 1_schema.cypher. Semua memakai MERGE: aman dijalankan ulang.\n\n")
 
         f.write("// Klub sebagai :Individual yang INSTANCE_OF Class 'Klub'\n")
         f.write("UNWIND " + cy(sorted(klub_liga)) + " AS namaKlub\n")

@@ -3,7 +3,7 @@
 //  Bagian PEMAIN & KLUB (Jahhaza) - 1/3: constraint + Class
 //  Pola TM-09: (:Class {name}) -[:IS_A]-> (:Class), (:Individual)-[:INSTANCE_OF]->(:Class)
 //  Semua memakai MERGE / IF NOT EXISTS: aman dijalankan ulang tanpa duplikasi.
-//  Urutan jalan: schema -> data -> inferensi -> queries
+//  Urutan jalan: 1_schema -> 2_data -> 3_inferensi -> folder query/
 // =====================================================================
 
 // ---------- 1. Constraint keunikan nama ----------
