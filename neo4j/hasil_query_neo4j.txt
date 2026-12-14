@@ -1,0 +1,59 @@
+﻿pemain, posisi, starter
+"Alexander Isak", ["FW"], 8
+"Alexis Mac Allister", ["MF"], 31
+"Alisson", ["GK"], 26
+"Andrew Robertson", ["DF"], 11
+"Cody Gakpo", ["MF", "FW"], 32
+"Conor Bradley", ["DF"], 12
+"Curtis Jones", ["MF", "DF"], 18
+"Dominik Szoboszlai", ["MF", "DF"], 36
+"Federico Chiesa", ["MF"], 1
+"Florian Wirtz", ["MF"], 27
+"Freddie Woodman", ["GK"], 2
+"Giorgi Mamardashvili", ["GK"], 10
+"Harvey Elliott", ["FW", "MF"], 0
+"Hugo Ekitike", ["FW"], 21
+"Ibrahima Konaté", ["DF"], 36
+"Jeremie Frimpong", ["DF", "MF"], 12
+"Joe Gomez", ["DF"], 7
+"Milos Kerkez", ["DF"], 27
+"Mohamed Salah", ["MF"], 23
+"Rio Ngumoha", ["MF"], 5
+"Ryan Gravenberch", ["MF"], 34
+"Trey Nyoni", ["MF"], 0
+"Virgil van Dijk", ["DF"], 38
+"Wataru Endo", ["DF"], 1
+belumTerklasifikasi, starterMin, starterMax
+1016, 5, 19
+pemain, starter
+"Curtis Jones", 18
+"Conor Bradley", 12
+"Jeremie Frimpong", 12
+"Andrew Robertson", 11
+"Giorgi Mamardashvili", 10
+"Alexander Isak", 8
+"Joe Gomez", 7
+"Rio Ngumoha", 5
+dicapCadanganOlehNegasi, cadanganMenurutA3, salahKlasifikasi
+1757, 741, 1016
+pemain, total, rincian
+"Donyell Malen", 23, ["Aston Villa (5)", "Roma (18)"]
+"Giovane", 21, ["Hellas Verona (19)", "Napoli (2)"]
+"Javi Galán", 20, ["Atlético Madrid (1)", "Osasuna (19)"]
+"Junior Mwanga", 20, ["Nantes (15)", "Strasbourg (5)"]
+"Jørgen Strand Larsen", 26, ["Crystal Palace (12)", "Wolves (14)"]
+"Marshall Munetsi", 20, ["Paris FC (11)", "Wolves (9)"]
+"Martin Satriano", 26, ["Getafe (18)", "Lyon (8)"]
+"Matteo Prati", 22, ["Cagliari (15)", "Torino (7)"]
+"Pascal Groß", 25, ["Brighton (18)", "Dortmund (7)"]
+"Sebastiano Luperto", 34, ["Cagliari (19)", "Cremonese (15)"]
+"Tete Morente", 20, ["Elche (11)", "Lecce (9)"]
+"Unai Núñez", 25, ["Hellas Verona (15)", "Valencia (10)"]
+"Valentín Castellanos", 25, ["Lazio (8)", "West Ham United (17)"]
+"Xavi Simons", 20, ["RB Leipzig (1)", "Tottenham Hotspur (19)"]
+"Álvaro Núñez", 24, ["Celta Vigo (5)", "Elche (19)"]
+jalur, langkahRekan
+["Ollie Watkins", "Aston Villa", "Donyell Malen", "Roma", "Paulo Dybala"], 2
+["Ollie Watkins", "Aston Villa", "Leon Bailey", "Roma", "Paulo Dybala"], 2
+terhubungMaks3Langkah
+FALSE
