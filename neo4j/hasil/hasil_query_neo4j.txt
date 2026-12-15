@@ -1,59 +1,67 @@
-﻿pemain, posisi, starter
-"Alexander Isak", ["FW"], 8
-"Alexis Mac Allister", ["MF"], 31
-"Alisson", ["GK"], 26
-"Andrew Robertson", ["DF"], 11
-"Cody Gakpo", ["MF", "FW"], 32
-"Conor Bradley", ["DF"], 12
-"Curtis Jones", ["MF", "DF"], 18
-"Dominik Szoboszlai", ["MF", "DF"], 36
-"Federico Chiesa", ["MF"], 1
-"Florian Wirtz", ["MF"], 27
-"Freddie Woodman", ["GK"], 2
-"Giorgi Mamardashvili", ["GK"], 10
-"Harvey Elliott", ["FW", "MF"], 0
-"Hugo Ekitike", ["FW"], 21
-"Ibrahima Konaté", ["DF"], 36
-"Jeremie Frimpong", ["DF", "MF"], 12
-"Joe Gomez", ["DF"], 7
-"Milos Kerkez", ["DF"], 27
-"Mohamed Salah", ["MF"], 23
-"Rio Ngumoha", ["MF"], 5
-"Ryan Gravenberch", ["MF"], 34
-"Trey Nyoni", ["MF"], 0
-"Virgil van Dijk", ["DF"], 38
-"Wataru Endo", ["DF"], 1
-belumTerklasifikasi, starterMin, starterMax
-1016, 5, 19
-pemain, starter
-"Curtis Jones", 18
-"Conor Bradley", 12
-"Jeremie Frimpong", 12
-"Andrew Robertson", 11
-"Giorgi Mamardashvili", 10
-"Alexander Isak", 8
-"Joe Gomez", 7
-"Rio Ngumoha", 5
-dicapCadanganOlehNegasi, cadanganMenurutA3, salahKlasifikasi
-1757, 741, 1016
-pemain, total, rincian
-"Donyell Malen", 23, ["Aston Villa (5)", "Roma (18)"]
-"Giovane", 21, ["Hellas Verona (19)", "Napoli (2)"]
-"Javi Galán", 20, ["Atlético Madrid (1)", "Osasuna (19)"]
-"Junior Mwanga", 20, ["Nantes (15)", "Strasbourg (5)"]
-"Jørgen Strand Larsen", 26, ["Crystal Palace (12)", "Wolves (14)"]
-"Marshall Munetsi", 20, ["Paris FC (11)", "Wolves (9)"]
-"Martin Satriano", 26, ["Getafe (18)", "Lyon (8)"]
-"Matteo Prati", 22, ["Cagliari (15)", "Torino (7)"]
-"Pascal Groß", 25, ["Brighton (18)", "Dortmund (7)"]
-"Sebastiano Luperto", 34, ["Cagliari (19)", "Cremonese (15)"]
-"Tete Morente", 20, ["Elche (11)", "Lecce (9)"]
-"Unai Núñez", 25, ["Hellas Verona (15)", "Valencia (10)"]
-"Valentín Castellanos", 25, ["Lazio (8)", "West Ham United (17)"]
-"Xavi Simons", 20, ["RB Leipzig (1)", "Tottenham Hotspur (19)"]
-"Álvaro Núñez", 24, ["Celta Vigo (5)", "Elche (19)"]
-jalur, langkahRekan
-["Ollie Watkins", "Aston Villa", "Donyell Malen", "Roma", "Paulo Dybala"], 2
-["Ollie Watkins", "Aston Villa", "Leon Bailey", "Roma", "Paulo Dybala"], 2
-terhubungMaks3Langkah
-FALSE
+=============================================================================
+HASIL QUERY NEO4J CYPHER — BAGIAN STATISTIK, CQ2, & CQ5
+Kelompok 14 dan 15 | RSBP — Muhammad Rivaldi Sholihin (5025241188)
+Catatan: Ringkasan hasil referensi terverifikasi terhadap statistik_kb.csv &
+         SWI-Prolog. Setelah menjalankan query di Neo4j AuraDB, Anda dapat
+         menyimpan/menempelkan ekspor tabel langsung dari AuraDB ke file ini.
+=============================================================================
+
+[0] Verifikasi Data (neo4j/query/0_verifikasi_data.cypher)
+- jumlahPemain                : 2690
+- jumlahKlub                  : 96
+- jumlahLiga                  : 5
+- jumlahCatatanBermain        : 2839
+- jumlahPasanganMitraTransfer : 142
+
+-----------------------------------------------------------------------------
+
+[1] CQ2 — Klub Produktif di Serie A (Total Gol >= 40) (neo4j/query/CQ2_query.cypher)
+Total klub memenuhi: 14
+ 1. Inter          (85 gol) - KlubProduktif
+ 2. Como           (64 gol) - KlubProduktif
+ 3. Juventus       (59 gol) - KlubProduktif
+ 4. Roma           (59 gol) - KlubProduktif
+ 5. Napoli         (57 gol) - KlubProduktif
+ 6. Milan          (53 gol) - KlubProduktif
+ 7. Atalanta       (50 gol) - KlubProduktif
+ 8. Bologna        (47 gol) - KlubProduktif
+ 9. Sassuolo       (45 gol) - KlubProduktif
+10. Udinese        (44 gol) - KlubProduktif
+11. Torino         (42 gol) - KlubProduktif
+12. Genoa          (41 gol) - KlubProduktif
+13. Cagliari       (40 gol) - KlubProduktif
+14. Fiorentina     (40 gol) - KlubProduktif
+
+Audit A8 Serie A lainnya:
+- Tidak Diklasifikasi (25-39 gol): Lazio (39), Cremonese (32), Lecce (28), Parma (26), Pisa (25)
+- KlubKurangProduktif (< 25 gol) : Hellas Verona (24)
+
+-----------------------------------------------------------------------------
+
+[2] CQ5 — Rantai Mitra Transfer Marseille (Maks. 2 Langkah) (neo4j/query/CQ5_query.cypher)
+Total klub unik terhubung: 43
+- Langkah 1 (13 klub):
+  Angers, Arsenal, Bologna, Bournemouth, Brighton, Hellas Verona, Inter,
+  Milan, Roma, Sassuolo, Sevilla, West Ham United, Wolves
+- Langkah 2 saja (30 klub):
+  Aston Villa, Atalanta, Burnley, Cagliari, Celta Vigo, Crystal Palace,
+  Dortmund, Elche, Fiorentina, Fulham, Genoa, Girona, Juventus, Lazio,
+  Lecce, Lens, Levante, Leverkusen, Mallorca, Manchester City, Monaco,
+  Napoli, Paris FC, Pisa, RB Leipzig, Rennes, Torino, Udinese, Valencia,
+  Villarreal
+
+-----------------------------------------------------------------------------
+
+[3] Tambahan 1 — Pencetak Gol Produktif (Total Gol >= 15)
+    (neo4j/query/tambahan_1_pencetak_gol_produktif.cypher)
+Total pemain memenuhi: 24 pemain
+Top 5: Harry Kane (36), Erling Haaland (27), Kylian Mbappé (25),
+       Vedat Muriqi (23), Igor Thiago (22)
+
+-----------------------------------------------------------------------------
+
+[4] Tambahan 2 — Audit Properti Statistik Kiper & catatanData
+    (neo4j/query/tambahan_2_audit_statistik_kiper.cypher)
+- tidakBerlaku : 2645 catatan (pemain non-kiper)
+- tercatat     : 190 catatan (kiper dengan Saves, Save%, CS lengkap)
+- tidakAda     : 4 catatan (kiper dengan Save% NaN / 0 tembakan tepat sasaran)
