@@ -1,0 +1,133 @@
+﻿=============================================================================
+HASIL EKSEKUSI QUERY SWI-PROLOG — BAGIAN STATISTIK, CQ2, & CQ5
+Kelompok 14 dan 15 | RSBP — Muhammad Rivaldi Sholihin (5025241188)
+Engine: SWI-Prolog 11.0.3 (64-bit)
+=============================================================================
+
+=== CQ2: Klub Produktif di Serie A (Total Gol >= 40) ===
+Total klub memenuhi: 14
+
+ 1. Inter (85 gol)
+ 2. Como (64 gol)
+ 3. Roma (59 gol)
+ 4. Juventus (59 gol)
+ 5. Napoli (57 gol)
+ 6. Milan (53 gol)
+ 7. Atalanta (50 gol)
+ 8. Bologna (47 gol)
+ 9. Sassuolo (45 gol)
+10. Udinese (44 gol)
+11. Torino (42 gol)
+12. Genoa (41 gol)
+13. Fiorentina (40 gol)
+14. Cagliari (40 gol)
+
+--- Audit Aturan A8 di Serie A (Rentang Tengah 25-39 & Kurang Produktif < 25) ---
+Tidak diklasifikasi (25-39 gol): [39-Lazio,32-Cremonese,28-Lecce,26-Parma,25-Pisa]
+KlubKurangProduktif (< 25 gol) : [24-Hellas Verona]
+
+-----------------------------------------------------------------------------
+
+=== CQ5: Klub Terhubung dengan Marseille (Maks. 2 Langkah) ===
+Total klub unik: 43 (Langkah 1: 13, Langkah 2 saja: 30)
+
+-- Langkah 1 (Mitra Transfer Langsung): --
+ 1. Angers
+ 2. Arsenal
+ 3. Bologna
+ 4. Bournemouth
+ 5. Brighton
+ 6. Hellas Verona
+ 7. Inter
+ 8. Milan
+ 9. Roma
+10. Sassuolo
+11. Sevilla
+12. West Ham United
+13. Wolves
+
+-- Langkah 2 (Melalui 1 Klub Perantara): --
+ 1. Aston Villa
+ 2. Atalanta
+ 3. Burnley
+ 4. Cagliari
+ 5. Celta Vigo
+ 6. Crystal Palace
+ 7. Dortmund
+ 8. Elche
+ 9. Fiorentina
+10. Fulham
+11. Genoa
+12. Girona
+13. Juventus
+14. Lazio
+15. Lecce
+16. Lens
+17. Levante
+18. Leverkusen
+19. Mallorca
+20. Manchester City
+21. Monaco
+22. Napoli
+23. Paris FC
+24. Pisa
+25. RB Leipzig
+26. Rennes
+27. Torino
+28. Udinese
+29. Valencia
+30. Villarreal
+
+--- Contoh Pemain Penghubung Transfer Langsung Marseille (Langkah 1) ---
+  Marseille <-> Angers (via Himad Abdelli)
+  Marseille <-> Arsenal (via Ethan Nwaneri)
+  Marseille <-> Bologna (via Jonathan Rowe)
+  Marseille <-> Bournemouth (via Hamed Junior Traorè)
+  Marseille <-> Brighton (via Matt O'Riley)
+  Marseille <-> Hellas Verona (via Pol Lirola)
+  Marseille <-> Inter (via Benjamin Pavard)
+  Marseille <-> Milan (via Adrien Rabiot)
+  Marseille <-> Roma (via Robinio Vaz)
+  Marseille <-> Sassuolo (via Darryl Bakola)
+  Marseille <-> Sassuolo (via Ulisses Garcia)
+  Marseille <-> Sevilla (via Neal Maupay)
+  Marseille <-> West Ham United (via Nayef Aguerd)
+  Marseille <-> Wolves (via Angel Gomes)
+
+-----------------------------------------------------------------------------
+
+=== Pencetak Gol Produktif Musim 2025/2026 (Total Gol >= 15) ===
+Total pemain: 24
+
+ 1. Harry Kane (36 gol)
+ 2. Erling Haaland (27 gol)
+ 3. Kylian Mbappé (25 gol)
+ 4. Vedat Muriqi (23 gol)
+ 5. Igor Thiago (22 gol)
+ 6. Esteban Lepaul (21 gol)
+ 7. Deniz Undav (19 gol)
+ 8. Donyell Malen (18 gol)
+ 9. Serhou Guirassy (17 gol)
+10. Lautaro Martínez (17 gol)
+11. Antoine Semenyo (17 gol)
+12. Ante Budimir (17 gol)
+13. Vinicius Júnior (16 gol)
+14. Patrik Schick (16 gol)
+15. Ollie Watkins (16 gol)
+16. Mason Greenwood (16 gol)
+17. Lamine Yamal (16 gol)
+18. Joaquín Panichelli (16 gol)
+19. Ferrán Torres (16 gol)
+20. Morgan Gibbs-White (15 gol)
+21. Mikel Oyarzabal (15 gol)
+22. Michael Olise (15 gol)
+23. Luis Díaz (15 gol)
+24. João Pedro (15 gol)
+
+--- Distribusi Pencetak Gol Produktif (>= 15 gol) per Liga ---
+  Bundesliga: 6 pemain
+  La Liga: 7 pemain
+  Ligue 1: 3 pemain
+  Premier League: 7 pemain
+  Serie A: 2 pemain
+
