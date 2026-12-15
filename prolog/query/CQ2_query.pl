@@ -1,5 +1,5 @@
 :- encoding(utf8).
-:- ensure_loaded('../knowledge_base/2_rules_statistik').
+:- ensure_loaded('../knowledge_base/2_rules_statistik_cq5&2').
 
 % =============================================================================
 % QUERY CQ2 — KLUB PRODUKTIF DI SERIE A (TOTAL GOL >= 40) & AUDIT ATURAN A8

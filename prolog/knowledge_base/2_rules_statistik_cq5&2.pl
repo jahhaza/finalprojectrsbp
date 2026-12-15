@@ -1,6 +1,6 @@
 :- encoding(utf8).
 :- use_module(library(lists)).
-:- ensure_loaded('1_fakta_statistik').
+:- ensure_loaded('1_fakta_statistik_cq5&2').
 
 % =============================================================================
 % RULES KNOWLEDGE BASE (SWI-PROLOG) — BAGIAN STATISTIK, CQ2, & CQ5

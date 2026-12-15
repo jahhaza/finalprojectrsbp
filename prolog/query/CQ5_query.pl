@@ -1,5 +1,5 @@
 :- encoding(utf8).
-:- ensure_loaded('../knowledge_base/2_rules_statistik').
+:- ensure_loaded('../knowledge_base/2_rules_statistik_cq5&2').
 
 % =============================================================================
 % QUERY CQ5 — RANTAI MITRA TRANSFER MARSEILLE (MAKSIMAL 2 LANGKAH)
