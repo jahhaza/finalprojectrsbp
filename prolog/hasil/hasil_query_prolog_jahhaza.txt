@@ -1,0 +1,71 @@
+
+CQ1 - Pemain Liverpool 2025/2026 dan posisinya
+  Alexander Isak                FW
+  Alexis Mac Allister           MF
+  Alisson                       GK
+  Andrew Robertson              DF
+  Cody Gakpo                    MF,FW
+  Conor Bradley                 DF
+  Curtis Jones                  MF,DF
+  Dominik Szoboszlai            MF,DF
+  Federico Chiesa               MF
+  Florian Wirtz                 MF
+  Freddie Woodman               GK
+  Giorgi Mamardashvili          GK
+  Harvey Elliott                FW,MF
+  Hugo Ekitike                  FW
+  Ibrahima Konaté               DF
+  Jeremie Frimpong              DF,MF
+  Joe Gomez                     DF
+  Milos Kerkez                  DF
+  Mohamed Salah                 MF
+  Rio Ngumoha                   MF
+  Ryan Gravenberch              MF
+  Trey Nyoni                    MF
+  Virgil van Dijk               DF
+  Wataru Endo                   DF
+  Jumlah: 24 pemain
+
+CQ8 - Pemain Starts 5-19 (bukan Inti, bukan Cadangan)
+  Total pemain             : 2690
+  PemainInti  (>= 20)      : 933
+  PemainCadangan (< 5)     : 741
+  Belum terklasifikasi     : 1016   <- jawaban CQ8
+  Contoh (pemain Liverpool):
+    Alexander Isak              starter 8
+    Andrew Robertson            starter 11
+    Conor Bradley               starter 12
+    Curtis Jones                starter 18
+    Giorgi Mamardashvili        starter 10
+    Jeremie Frimpong            starter 12
+    Joe Gomez                   starter 7
+    Rio Ngumoha                 starter 5
+
+  Konsekuensi negasi 'tidak inti => cadangan' (R5):
+  Dicap cadangan oleh NAF  : 1757
+  Padahal cadangan menurut A3: 741
+  Salah klasifikasi        : 1016 pemain
+  Contoh: Curtis Jones -> dicap cadangan oleh NAF, padahal starter 18
+
+Tambahan - inti karena starter digabung lintas klub (R7):
+  Donyell Malen                 [Aston Villa-5,Roma-18]
+  Giovane                       [Hellas Verona-19,Napoli-2]
+  Javi Galán                    [Osasuna-19,Atlético Madrid-1]
+  Junior Mwanga                 [Strasbourg-5,Nantes-15]
+  Jørgen Strand Larsen          [Crystal Palace-12,Wolves-14]
+  Marshall Munetsi              [Paris FC-11,Wolves-9]
+  Martin Satriano               [Getafe-18,Lyon-8]
+  Matteo Prati                  [Torino-7,Cagliari-15]
+  Pascal Groß                   [Dortmund-7,Brighton-18]
+  Sebastiano Luperto            [Cremonese-15,Cagliari-19]
+  Tete Morente                  [Elche-11,Lecce-9]
+  Unai Núñez                    [Hellas Verona-15,Valencia-10]
+  Valentín Castellanos          [Lazio-8,West Ham United-17]
+  Xavi Simons                   [Tottenham Hotspur-19,RB Leipzig-1]
+  Álvaro Núñez                  [Elche-19,Celta Vigo-5]
+
+Tambahan - jejaring rekan (rekursif R9):
+  Mohamed Salah -> Kylian Mbappé : tidak terhubung dalam 3 langkah
+  Ollie Watkins -> Paulo Dybala : 2 langkah
+      lewat Leon Bailey
+      lewat Donyell Malen
