@@ -13,6 +13,7 @@
 
 :- ensure_loaded('2_rules.pl').
 :- ensure_loaded('1b_fakta_liga_negara.pl').
+:- ensure_loaded('2c_rules_hierarki_kiper.pl').
 
 /* Fakta pinjaman/3 sengaja dideklarasikan dynamic tanpa isi fakta apa pun
    karena dataset FBref tidak pernah mencatat status pinjaman vs definitif.
@@ -63,14 +64,11 @@ pemain_tanpa_negara(P) :-
          Posisi digabung lintas klub sepanjang musim (Opsi A — selaras
          dengan total_starter/2 milik Orang 1 yang menjumlah lintas klub).
    ---------------------------------------------------------------------- */
+% pemain_multi_posisi/1 dimuat dari 2c_rules_hierarki_kiper.pl (logika sama:
+% gabungan kode posisi unik lintas klub >= 2) agar tidak terdefinisi ganda.
 posisi_unik_pemain(P, DaftarPos) :-
     pemain(P),
     setof(Kode, K^posisi_terdaftar(P, K, Kode), DaftarPos).
-
-pemain_multi_posisi(P) :-
-    posisi_unik_pemain(P, DaftarPos),
-    length(DaftarPos, N),
-    N >= 2.
 
 pemain_inti_multiposisi(P) :-
     pemain_inti(P),

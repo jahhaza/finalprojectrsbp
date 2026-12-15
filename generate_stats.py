@@ -123,19 +123,10 @@ def main() -> None:
         lines.append(f"liga({prolog_atom(comp)}).")
 
     lines.append("")
-    lines.append("% --- 2. Relasi Klub -> Liga: berkompetisi_di_liga(Klub, Liga). ---")
-    club_league = (
-        df[["Squad", "Comp"]]
-        .drop_duplicates()
-        .sort_values(["Comp", "Squad"])
-    )
-    for _, r in club_league.iterrows():
-        lines.append(
-            f"berkompetisi_di_liga({prolog_atom(r['Squad'])}, {prolog_atom(r['Comp'])})."
-        )
-
+    lines.append("% Catatan: berkompetisi_di_liga/2 dimuat dari 1b_fakta_liga_negara.pl")
+    lines.append("%          bermain_untuk/2 dimuat dari 1_fakta.pl (menghindari duplikasi)")
     lines.append("")
-    lines.append("% --- 3. Entitas Pemain: pemain(PlayerID, NamaAsli, Posisi). ---")
+    lines.append("% --- 2. Entitas Pemain: pemain(PlayerID, NamaAsli, Posisi). ---")
     # Jika pemain bermain di 2 klub dan punya Pos sedikit berbeda, gabungkan kode uniknya
     player_meta = {}
     for _, r in df.iterrows():
@@ -155,15 +146,8 @@ def main() -> None:
         )
 
     lines.append("")
-    lines.append("% --- 4. Relasi Pemain -> Klub: bermain_untuk(PlayerID, Klub). ---")
-    for _, r in df.iterrows():
-        lines.append(
-            f"bermain_untuk({prolog_atom(r['PlayerID'])}, {prolog_atom(r['Squad'])})."
-        )
-
-    lines.append("")
     lines.append(
-        "% --- 5. Statistik Pemain per Klub (15 atribut Proposal 5.3 + CatatanData): ---"
+        "% --- 3. Statistik Pemain per Klub (15 atribut Proposal 5.3 + CatatanData): ---"
     )
     lines.append(
         "% statistik_pemain(PlayerID, Klub, MP, Starts, Min, Gls, Ast, CrdY, CrdR,"

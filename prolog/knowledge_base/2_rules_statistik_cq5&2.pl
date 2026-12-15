@@ -1,5 +1,6 @@
 :- encoding(utf8).
 :- use_module(library(lists)).
+:- ensure_loaded('2b_rules_liga_negara').
 :- ensure_loaded('1_fakta_statistik_cq5&2').
 
 % =============================================================================
@@ -28,20 +29,9 @@
 % =============================================================================
 
 % Relasi 2: diperkuatOleh (invers dari bermainUntuk)
+% (rekan_satu_klub/2 dan satu_liga_dengan/2 sudah dimuat dari 2_rules.pl dan 2b_rules_liga_negara.pl)
 diperkuat_oleh(Klub, Pemain) :-
     bermain_untuk(Pemain, Klub).
-
-% Relasi 3 / A4: rekanSatuKlub (simetris, bukan refleksif)
-rekan_satu_klub(Pemain1, Pemain2) :-
-    bermain_untuk(Pemain1, Klub),
-    bermain_untuk(Pemain2, Klub),
-    Pemain1 \= Pemain2.
-
-% Relasi 9: satuLigaDengan (simetris)
-satu_liga_dengan(Klub1, Klub2) :-
-    berkompetisi_di_liga(Klub1, Liga),
-    berkompetisi_di_liga(Klub2, Liga),
-    Klub1 \= Klub2.
 
 
 % =============================================================================
@@ -158,20 +148,21 @@ mitra_transfer_mentah(K1, K2) :-
 
 % Versi bebas duplikasi (menangani kasus >= 2 pemain berpindah antara pasangan
 % klub yang sama, mis. Marseille <-> Sassuolo via Darryl Bakola & Ulisses Garcia)
-mitra_transfer(K1, K2) :-
+% Diberi nama mitra_transfer_unik/2 agar tidak bentrok dengan mitra_transfer/2 di 2b_rules_liga_negara.pl
+mitra_transfer_unik(K1, K2) :-
     setof(K1-K2, mitra_transfer_mentah(K1, K2), DaftarPasangan),
     member(K1-K2, DaftarPasangan).
 
 % Proposal A7 (Rekursif + pencegahan siklus dengan Visited):
 % Base case: 1 langkah
 rantai_klub_rekursif(K1, K2, 1, Visited, [K1, K2]) :-
-    mitra_transfer(K1, K2),
+    mitra_transfer_unik(K1, K2),
     \+ member(K2, Visited).
 
 % Recursive case: N langkah (N > 1)
 rantai_klub_rekursif(K1, K2, N, Visited, [K1 | SisaJalur]) :-
     N > 1,
-    mitra_transfer(K1, Z),
+    mitra_transfer_unik(K1, Z),
     \+ member(Z, Visited),
     N1 is N - 1,
     rantai_klub_rekursif(Z, K2, N1, [Z | Visited], SisaJalur).
