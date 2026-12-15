@@ -1,3 +1,9 @@
+﻿=============================================================================
+HASIL EKSEKUSI QUERY SWI-PROLOG — BAGIAN STATISTIK, CQ2, & CQ5
+Kelompok 14 dan 15 | RSBP — Muhammad Rivaldi Sholihin (5025241188)
+Engine: SWI-Prolog 11.0.3 (64-bit)
+=============================================================================
+
 === CQ2: Klub Produktif di Serie A (Total Gol >= 40) ===
 Total klub memenuhi: 14
 
@@ -19,11 +25,8 @@ Total klub memenuhi: 14
 --- Audit Aturan A8 di Serie A (Rentang Tengah 25-39 & Kurang Produktif < 25) ---
 Tidak diklasifikasi (25-39 gol): [39-Lazio,32-Cremonese,28-Lecce,26-Parma,25-Pisa]
 KlubKurangProduktif (< 25 gol) : [24-Hellas Verona]
-TengahRaw = [32-'Cremonese', 39-'Lazio', 28-'Lecce', 26-'Parma', 25-'Pisa'],
-TengahNaik = [25-'Pisa', 26-'Parma', 28-'Lecce', 32-'Cremonese', 39-'Lazio'],
-Tengah = [39-'Lazio', 32-'Cremonese', 28-'Lecce', 26-'Parma', 25-'Pisa'],
-Kurang = [24-'Hellas Verona'].
 
+-----------------------------------------------------------------------------
 
 === CQ5: Klub Terhubung dengan Marseille (Maks. 2 Langkah) ===
 Total klub unik: 43 (Langkah 1: 13, Langkah 2 saja: 30)
@@ -90,7 +93,8 @@ Total klub unik: 43 (Langkah 1: 13, Langkah 2 saja: 30)
   Marseille <-> Sevilla (via Neal Maupay)
   Marseille <-> West Ham United (via Nayef Aguerd)
   Marseille <-> Wolves (via Angel Gomes)
-true.
+
+-----------------------------------------------------------------------------
 
 === Pencetak Gol Produktif Musim 2025/2026 (Total Gol >= 15) ===
 Total pemain: 24
@@ -126,4 +130,4 @@ Total pemain: 24
   Ligue 1: 3 pemain
   Premier League: 7 pemain
   Serie A: 2 pemain
-true.
+
