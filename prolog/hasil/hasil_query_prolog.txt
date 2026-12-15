@@ -1,71 +1,56 @@
+CQ4 - Klasifikasi Hierarki Posisi Pemain (Aturan A1 & A2)
+  Total pemain unik        : 2690
+  PenjagaGawang (GK)       : 194
+  Bek (DF)                 : 935
+  Gelandang (MF)           : 1457
+  Penyerang (FW)           : 721
+  PemainMultiPosisi (>=2)  : 616 (termasuk 8 kasus lintas klub)
 
-CQ1 - Pemain Liverpool 2025/2026 dan posisinya
-  Alexander Isak                FW
-  Alexis Mac Allister           MF
-  Alisson                       GK
-  Andrew Robertson              DF
-  Cody Gakpo                    MF,FW
-  Conor Bradley                 DF
-  Curtis Jones                  MF,DF
-  Dominik Szoboszlai            MF,DF
-  Federico Chiesa               MF
-  Florian Wirtz                 MF
-  Freddie Woodman               GK
-  Giorgi Mamardashvili          GK
-  Harvey Elliott                FW,MF
-  Hugo Ekitike                  FW
-  Ibrahima Konaté               DF
-  Jeremie Frimpong              DF,MF
-  Joe Gomez                     DF
-  Milos Kerkez                  DF
-  Mohamed Salah                 MF
-  Rio Ngumoha                   MF
-  Ryan Gravenberch              MF
-  Trey Nyoni                    MF
-  Virgil van Dijk               DF
-  Wataru Endo                   DF
-  Jumlah: 24 pemain
+  Contoh klasifikasi & pewarisan hierarki is_a (pemain Liverpool, limit 10):
+    Alexander Isak        Posisi: [Penyerang] | Hirarki: [Orang,Pemain,Penyerang]
+    Alexis Mac Allister   Posisi: [Gelandang] | Hirarki: [Gelandang,Orang,Pemain]
+    Alisson               Posisi: [PenjagaGawang] | Hirarki: [Orang,Pemain,PenjagaGawang]
+    Andrew Robertson      Posisi: [Bek] | Hirarki: [Bek,Orang,Pemain]
+    Cody Gakpo            Posisi: [Penyerang,Gelandang] | Hirarki: [Gelandang,Orang,Pemain,PemainMultiPosisi,Penyerang]
+    Conor Bradley         Posisi: [Bek] | Hirarki: [Bek,Orang,Pemain]
+    Curtis Jones          Posisi: [Bek,Gelandang] | Hirarki: [Bek,Gelandang,Orang,Pemain,PemainMultiPosisi]
+    Dominik Szoboszlai    Posisi: [Bek,Gelandang] | Hirarki: [Bek,Gelandang,Orang,Pemain,PemainMultiPosisi]
+    Federico Chiesa       Posisi: [Gelandang] | Hirarki: [Gelandang,Orang,Pemain]
+    Florian Wirtz         Posisi: [Gelandang] | Hirarki: [Gelandang,Orang,Pemain]
 
-CQ8 - Pemain Starts 5-19 (bukan Inti, bukan Cadangan)
+  Contoh kasus unik multi-posisi lintas klub (berbeda posisi di 2 klub):
+    Cyril Ngonge          [Torino-FW,Espanyol-MF]
+    Daniel Maldini        [Lazio-FW,Atalanta-MF]
+    Emil Holm             [Bologna-DF,Juventus-MF]
+    Leon Bailey           [Aston Villa-MF,Roma-FW]
+    Lorenzo Venturino     [Genoa-FW,Roma-MF]
+    Lucas Michal          [Metz-MF,Monaco-FW]
+    Noah Edjouma          [Toulouse-FW,Lille-MF]
+    Tyrique George        [Chelsea-FW,Everton-MF]
+
+CQ7 - Evaluasi Statistik Kiper: Default vs Exception (A9)
   Total pemain             : 2690
-  PemainInti  (>= 20)      : 933
-  PemainCadangan (< 5)     : 741
-  Belum terklasifikasi     : 1016   <- jawaban CQ8
-  Contoh (pemain Liverpool):
-    Alexander Isak              starter 8
-    Andrew Robertson            starter 11
-    Conor Bradley               starter 12
-    Curtis Jones                starter 18
-    Giorgi Mamardashvili        starter 10
-    Jeremie Frimpong            starter 12
-    Joe Gomez                   starter 7
-    Rio Ngumoha                 starter 5
+  Kiper tercatat lengkap   : 190
+  Kiper tidak_tercatat     : 4   <- data Save% kosong (SoTA = 0)
+  Pemain lapangan          : 2496   <- status tidak_berlaku (default)
 
-  Konsekuensi negasi 'tidak inti => cadangan' (R5):
-  Dicap cadangan oleh NAF  : 1757
-  Padahal cadangan menurut A3: 741
-  Salah klasifikasi        : 1016 pemain
-  Contoh: Curtis Jones -> dicap cadangan oleh NAF, padahal starter 18
+  Daftar seluruh kiper berstatus 'tidak_tercatat':
+    Angus Gunn (Nottingham Forest)          Saves=0, Save%=none, CS=0, SoTA=0
+    Gioele Zacchi (Sassuolo)                Saves=0, Save%=none, CS=0, SoTA=0
+    Luca Lezzerini (Fiorentina)             Saves=0, Save%=none, CS=0, SoTA=0
+    Nikita Contini Baranovsky (Napoli)      Saves=0, Save%=none, CS=1, SoTA=0
 
-Tambahan - inti karena starter digabung lintas klub (R7):
-  Donyell Malen                 [Aston Villa-5,Roma-18]
-  Giovane                       [Hellas Verona-19,Napoli-2]
-  Javi Galán                    [Osasuna-19,Atlético Madrid-1]
-  Junior Mwanga                 [Strasbourg-5,Nantes-15]
-  Jørgen Strand Larsen          [Crystal Palace-12,Wolves-14]
-  Marshall Munetsi              [Paris FC-11,Wolves-9]
-  Martin Satriano               [Getafe-18,Lyon-8]
-  Matteo Prati                  [Torino-7,Cagliari-15]
-  Pascal Groß                   [Dortmund-7,Brighton-18]
-  Sebastiano Luperto            [Cremonese-15,Cagliari-19]
-  Tete Morente                  [Elche-11,Lecce-9]
-  Unai Núñez                    [Hellas Verona-15,Valencia-10]
-  Valentín Castellanos          [Lazio-8,West Ham United-17]
-  Xavi Simons                   [Tottenham Hotspur-19,RB Leipzig-1]
-  Álvaro Núñez                  [Elche-19,Celta Vigo-5]
+  Contoh kiper 'tercatat' (Liverpool):
+    Alisson               Saves=57, Save%=66.3, CS=8
+    Freddie Woodman       Saves=9, Save%=69.2, CS=0
+    Giorgi Mamardashvili  Saves=33, Save%=65.3, CS=2
 
-Tambahan - jejaring rekan (rekursif R9):
-  Mohamed Salah -> Kylian Mbappé : tidak terhubung dalam 3 langkah
-  Ollie Watkins -> Paulo Dybala : 2 langkah
-      lewat Leon Bailey
-      lewat Donyell Malen
+  Konsekuensi Negation-as-Failure naif tanpa exception kiper (Aturan A9):
+  Dicap tanpa Saves (\+ penyelamatan/3)    : 2496 pemain
+  Dicap statistik kiper tidak lengkap (NAF): 2500 pemain
+  Padahal kiper tidak_tercatat sebenarnya  : 4 pemain
+  Salah klasifikasi (pemain lapangan)      : 2496 pemain
+  Contoh: Virgil van Dijk -> dicap tanpa penyelamatan oleh NAF, padahal status sebenarnya tidak_berlaku
+true.
+
+55 ?-
