@@ -1,0 +1,84 @@
+=================================================================
+CQ3: Pemain Inti (total starter >= 20) SEKALIGUS Pemain MultiPosisi
+=================================================================
+Total pemain memenuhi CQ3: 221 pemain
+
+Contoh 15 pemain dengan jumlah starter terbanyak:
+  - Vitinha | Starter: 52 | Posisi: [FW,MF] | Klub: [Genoa,Paris Saint-Germain]
+  - Jarrod Bowen | Starter: 38 | Posisi: [FW,MF] | Klub: [West Ham United]
+  - James Garner | Starter: 38 | Posisi: [DF,MF] | Klub: [Everton]
+  - Pierre Kalulu | Starter: 37 | Posisi: [DF,MF] | Klub: [Juventus]
+  - Antoine Semenyo | Starter: 37 | Posisi: [FW,MF] | Klub: [Bournemouth,Manchester City]
+  - Nikola Vlašić | Starter: 36 | Posisi: [FW,MF] | Klub: [Torino]
+  - Dominik Szoboszlai | Starter: 36 | Posisi: [DF,MF] | Klub: [Liverpool]
+  - Dodô | Starter: 36 | Posisi: [DF,MF] | Klub: [Fiorentina]
+  - Kyle Walker | Starter: 35 | Posisi: [DF,MF] | Klub: [Burnley]
+  - Andrea Cambiaso | Starter: 35 | Posisi: [DF,MF] | Klub: [Juventus]
+  - Vladimír Coufal | Starter: 34 | Posisi: [DF,MF] | Klub: [Hoffenheim]
+  - Trai Hume | Starter: 34 | Posisi: [DF,MF] | Klub: [Sunderland]
+  - Sebastiano Esposito | Starter: 34 | Posisi: [FW,MF] | Klub: [Cagliari]
+  - Romano Schmid | Starter: 34 | Posisi: [FW,MF] | Klub: [Werder Bremen]
+  - Marco Palestra | Starter: 34 | Posisi: [DF,MF] | Klub: [Cagliari]
+
+=================================================================
+CQ6: Pemain Dua Klub dalam Satu Musim & Batas Informasi Transfer
+=================================================================
+Total pemain bermain untuk dua klub berbeda: 149 pemain
+
+Contoh 15 pemain dua-klub:
+  - Aaron Anselmino : Dortmund <-> Strasbourg
+  - Abakar Sylla : Nantes <-> Strasbourg
+  - Adama Traoré : Fulham <-> West Ham United
+  - Ademola Lookman : Atalanta <-> Atlético Madrid
+  - Adrien Rabiot : Marseille <-> Milan
+  - Adrià Pedrosa : Elche <-> Sevilla
+  - Albert Grønbaek : Genoa <-> Hamburger SV
+  - Alejo Sarco : Gladbach <-> Leverkusen
+  - Alfon : Sevilla <-> Villarreal
+  - Andy Diouf : Inter <-> Lens
+  - Angel Gomes : Marseille <-> Wolves
+  - Antoine Semenyo : Bournemouth <-> Manchester City
+  - Arnaud Kalimuendo : Eintracht Frankfurt <-> Nottingham Forest
+  - Arnaud Nordin : Mainz 05 <-> Rennes
+  - Arthur Chaves : Augsburg <-> Hoffenheim
+
+--- Verifikasi Disambiguasi 3 Kasus Homonim ---
+  [DUA KLUB]  Nicolás González (1998) : Atlético Madrid <-> Juventus
+  [SATU KLUB] Nicolás González (2002) : [Manchester City]
+  [SATU KLUB] David López (1989) : [Girona]
+  [SATU KLUB] David López (2003) : [Mallorca]
+  [SATU KLUB] Wesley (2003) : [Roma]
+  [SATU KLUB] Wesley (2005) : [Real Sociedad]
+
+--- Demonstrasi Kekeliruan Negation-as-Failure (Aturan A10) ---
+Jumlah disimpulkan transfer_definitif_naf/1 (CWA): 149 dari 149 pemain
+Analisis: Karena dataset tidak memuat fakta pinjaman/3 sama sekali,
+          negation-as-failure (\+ pinjaman) keliru menganggap 100%
+          perpindahan bersifat definitif, padahal sebagian nyata pinjaman.
+
+=================================================================
+TAMBAHAN ORANG 2: Liga, Negara, Benua & Rantai Transfer Rekursif
+=================================================================
+1) Jumlah pemain per liga (bermain_di_liga/2):
+   - Bundesliga (LigaJerman): 499 pemain
+   - Premier League (LigaInggris): 537 pemain
+   - La Liga (LigaSpanyol): 600 pemain
+   - Ligue 1 (LigaPrancis): 551 pemain
+   - Serie A (LigaItalia): 586 pemain
+
+2) Contoh property chain klub_berada_di_benua/2 & satu_liga_dengan/2:
+   - Liverpool berada di benua: Eropa, satu liga dengan 19 klub lain
+
+3) Sebaran pemain menurut benua kewarganegaraan (pemain_berasal_dari_benua/2):
+   - Afrika: 360 pemain
+   - Amerika Selatan: 237 pemain
+   - Amerika Utara: 57 pemain
+   - Asia: 44 pemain
+   - Eropa: 1984 pemain
+   - Oseania: 5 pemain
+   - Tanpa data Nation di CSV: [Luis Orejuela,Nathan Mbala,Yael Trepy]
+
+4) Rule rekursif rantai_klub/3 dari Marseille (maks 1 vs 2 langkah):
+   - 1 langkah (mitra langsung): 13 klub -> [Angers,Arsenal,Bologna,Bournemouth,Brighton,Hellas Verona,Inter,Milan,Roma,Sassuolo,Sevilla,West Ham United,Wolves]
+   - Maks 2 langkah (rekursif) : 43 klub
+
