@@ -1,31 +1,40 @@
 // =============================================================================
-// 2. DATA IMPOR NEO4J VIA LOAD CSV — PROPERTI STATISTIK PEMAIN (MUSIM 2025/2026)
+// 2. DATA IMPOR NEO4J VIA LOAD CSV - PROPERTI STATISTIK PEMAIN (POLA TM-09)
 // Kelompok 14 dan 15 | Rekayasa Sistem Berbasis Pengetahuan (RSBP)
 // Penanggung Jawab : Muhammad Rivaldi Sholihin (5025241188)
 //
 // Petunjuk Penggunaan (Neo4j Desktop / Server Lokal):
-//   1. Jalankan `1_schema.cypher` terlebih dahulu.
-//   2. Salin `statistik_kb.csv` ke folder `import/` pada DBMS Neo4j Anda.
-//   3. Jalankan skrip ini, lalu lanjutkan ke `3_inferensi.cypher`.
-//   Catatan: jika memakai Neo4j AuraDB (cloud), gunakan `2b_data_statistik_inline.cypher`.
+//   1. Jalankan 1_schema.cypher dan 1_schema_cq5&2.cypher terlebih dahulu.
+//   2. Salin statistik_kb.csv ke folder import/ pada DBMS Neo4j Anda.
+//   3. Jalankan skrip ini, lalu lanjutkan ke 3_inferensi_cq5&2.cypher.
+//   Catatan: jika tanpa folder import/, gunakan 2b_data_statistik_inline_cq5&2.cypher.
 // =============================================================================
 
 LOAD CSV WITH HEADERS FROM 'file:///statistik_kb.csv' AS row
-MERGE (l:LigaDomestik {nama: row.Comp})
-FOREACH (_ IN CASE WHEN row.Comp = 'Premier League' THEN [1] ELSE [] END | SET l:LigaInggris)
-FOREACH (_ IN CASE WHEN row.Comp = 'La Liga'        THEN [1] ELSE [] END | SET l:LigaSpanyol)
-FOREACH (_ IN CASE WHEN row.Comp = 'Ligue 1'        THEN [1] ELSE [] END | SET l:LigaPrancis)
-FOREACH (_ IN CASE WHEN row.Comp = 'Serie A'        THEN [1] ELSE [] END | SET l:LigaItalia)
-FOREACH (_ IN CASE WHEN row.Comp = 'Bundesliga'     THEN [1] ELSE [] END | SET l:LigaJerman)
-
-MERGE (k:Klub {nama: row.Squad})
+WITH row,
+     CASE row.Comp
+       WHEN 'Premier League' THEN 'LigaInggris'
+       WHEN 'La Liga'        THEN 'LigaSpanyol'
+       WHEN 'Ligue 1'        THEN 'LigaPrancis'
+       WHEN 'Serie A'        THEN 'LigaItalia'
+       WHEN 'Bundesliga'     THEN 'LigaJerman'
+       ELSE 'LigaDomestik'
+     END AS subLiga
+MATCH (cPemain:Class {name:'Pemain'}),
+      (cKlub:Class   {name:'Klub'}),
+      (cLiga:Class   {name: subLiga})
+MERGE (l:Individual {name: row.Comp})
+MERGE (l)-[:INSTANCE_OF]->(cLiga)
+MERGE (k:Individual {name: row.Squad})
+MERGE (k)-[:INSTANCE_OF]->(cKlub)
 MERGE (k)-[:BERKOMPETISI_DI_LIGA]->(l)
-
-MERGE (p:Pemain {id: row.PlayerID})
-  ON CREATE SET p.nama = row.Player, p.posisi = row.Pos
-
-MERGE (p)-[r:BERMAIN_UNTUK {musim: '2025/2026'}]->(k)
-SET r.jumlahTampil           = toInteger(row.MP),
+MERGE (p:Individual {name: row.PlayerID})
+  ON CREATE SET p.namaAsli = row.Player
+MERGE (p)-[:INSTANCE_OF]->(cPemain)
+MERGE (p)-[r:BERMAIN_UNTUK]->(k)
+SET r.musim                  = '2025/2026',
+    r.posisi                 = split(row.Pos, ','),
+    r.jumlahTampil           = toInteger(row.MP),
     r.jumlahStarter          = toInteger(row.Starts),
     r.menitBermain           = toInteger(row.Min),
     r.gol                    = toInteger(row.Gls),

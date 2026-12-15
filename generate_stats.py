@@ -16,8 +16,8 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent
 RAW_CSV = ROOT / "players_data_light-2025_2026.csv"
 OUT_CSV = ROOT / "statistik_kb.csv"
-OUT_PROLOG_FACTS = ROOT / "prolog" / "knowledge_base" / "1_fakta_statistik.pl"
-OUT_NEO4J_INLINE = ROOT / "neo4j" / "database_setup" / "2b_data_statistik_inline.cypher"
+OUT_PROLOG_FACTS = ROOT / "prolog" / "knowledge_base" / "1_fakta_statistik_cq5&2.pl"
+OUT_NEO4J_INLINE = ROOT / "neo4j" / "database_setup" / "2b_data_statistik_inline_cq5&2.cypher"
 
 
 def prolog_atom(value: str) -> str:
@@ -220,22 +220,31 @@ def main() -> None:
 
     cypher_chunks = [
         "// =============================================================================",
-        "// 2B. DATA IMPOR NEO4J INLINE (UNWIND — COCOK UNTUK AURADB TANPA FOLDER import/)",
-        "// Jalankan setelah `1_schema.cypher`, lalu lanjutkan ke `3_inferensi.cypher`.",
-        "// Disarankan memakai `2_data_csv.cypher` jika menggunakan Neo4j Desktop lokal.",
+        "// 2B. DATA IMPOR NEO4J INLINE STATISTIK (UNWIND + MERGE, POLA TM-09)",
+        "// Jalankan setelah 1_schema.cypher dan 1_schema_cq5&2.cypher,",
+        "// lalu lanjutkan ke 3_inferensi_cq5&2.cypher.",
+        "// Aman dijalankan ulang dan menyatu dengan node :Individual {name} tim.",
         "// =============================================================================",
         "",
     ]
 
+    liga_sub_map = {
+        "Premier League": "LigaInggris",
+        "La Liga": "LigaSpanyol",
+        "Ligue 1": "LigaPrancis",
+        "Serie A": "LigaItalia",
+        "Bundesliga": "LigaJerman",
+    }
+
     batch_size = 400
     for start in range(0, len(records), batch_size):
         batch = records[start : start + batch_size]
-        # Format map list valid di Cypher (key tanpa kutip ganda tidak wajib, tapi json.dumps valid?
-        # Di Cypher, map literal menggunakan key tanpa tanda kutip atau dengan backtick, BUKAN string JSON!)
         map_items = []
         for rec in batch:
+            rec_out = dict(rec)
+            rec_out["subLiga"] = liga_sub_map.get(rec["liga"], "LigaDomestik")
             pairs = []
-            for k, v in rec.items():
+            for k, v in rec_out.items():
                 if v is None:
                     val_str = "null"
                 elif isinstance(v, str):
@@ -249,18 +258,19 @@ def main() -> None:
         cypher_chunks.append("UNWIND [")
         cypher_chunks.append(",\n".join(map_items))
         cypher_chunks.append("] AS row")
-        cypher_chunks.append("MERGE (l:LigaDomestik {nama: row.liga})")
-        cypher_chunks.append("FOREACH (_ IN CASE WHEN row.liga = 'Premier League' THEN [1] ELSE [] END | SET l:LigaInggris)")
-        cypher_chunks.append("FOREACH (_ IN CASE WHEN row.liga = 'La Liga'        THEN [1] ELSE [] END | SET l:LigaSpanyol)")
-        cypher_chunks.append("FOREACH (_ IN CASE WHEN row.liga = 'Ligue 1'        THEN [1] ELSE [] END | SET l:LigaPrancis)")
-        cypher_chunks.append("FOREACH (_ IN CASE WHEN row.liga = 'Serie A'        THEN [1] ELSE [] END | SET l:LigaItalia)")
-        cypher_chunks.append("FOREACH (_ IN CASE WHEN row.liga = 'Bundesliga'     THEN [1] ELSE [] END | SET l:LigaJerman)")
-        cypher_chunks.append("MERGE (k:Klub {nama: row.klub})")
+        cypher_chunks.append("MATCH (cPemain:Class {name:'Pemain'}), (cKlub:Class {name:'Klub'}), (cLiga:Class {name: row.subLiga})")
+        cypher_chunks.append("MERGE (l:Individual {name: row.liga})")
+        cypher_chunks.append("MERGE (l)-[:INSTANCE_OF]->(cLiga)")
+        cypher_chunks.append("MERGE (k:Individual {name: row.klub})")
+        cypher_chunks.append("MERGE (k)-[:INSTANCE_OF]->(cKlub)")
         cypher_chunks.append("MERGE (k)-[:BERKOMPETISI_DI_LIGA]->(l)")
-        cypher_chunks.append("MERGE (p:Pemain {id: row.pid})")
-        cypher_chunks.append("  ON CREATE SET p.nama = row.nama, p.posisi = row.pos")
-        cypher_chunks.append("MERGE (p)-[r:BERMAIN_UNTUK {musim: '2025/2026'}]->(k)")
-        cypher_chunks.append("SET r.jumlahTampil = row.mp,")
+        cypher_chunks.append("MERGE (p:Individual {name: row.pid})")
+        cypher_chunks.append("  ON CREATE SET p.namaAsli = row.nama")
+        cypher_chunks.append("MERGE (p)-[:INSTANCE_OF]->(cPemain)")
+        cypher_chunks.append("MERGE (p)-[r:BERMAIN_UNTUK]->(k)")
+        cypher_chunks.append("SET r.musim = '2025/2026',")
+        cypher_chunks.append("    r.posisi = split(row.pos, ','),")
+        cypher_chunks.append("    r.jumlahTampil = row.mp,")
         cypher_chunks.append("    r.jumlahStarter = row.starts,")
         cypher_chunks.append("    r.menitBermain = row.min,")
         cypher_chunks.append("    r.gol = row.gls,")

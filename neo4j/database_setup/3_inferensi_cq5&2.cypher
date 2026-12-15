@@ -1,14 +1,16 @@
 // =============================================================================
-// 3. INFERENSI & MATERIALISASI NEO4J — AGREGASI STATISTIK, A8, & A6
+// 3. INFERENSI & MATERIALISASI NEO4J - AGREGASI STATISTIK, A8, & A6 (POLA TM-09)
 // Kelompok 14 dan 15 | Rekayasa Sistem Berbasis Pengetahuan (RSBP)
 // Penanggung Jawab : Muhammad Rivaldi Sholihin (5025241188)
 //
-// Jalankan setelah `1_schema.cypher` dan (`2_data_csv.cypher` ATAU
-// `2b_data_statistik_inline.cypher`).
+// Jalankan setelah 1_schema_cq5&2.cypher dan
+// (2_data_csv_cq5&2.cypher ATAU 2b_data_statistik_inline_cq5&2.cypher).
+// Semua memakai MERGE / hapus-ulang: aman dijalankan berulang kali.
 // =============================================================================
 
-// --- 3.1 Agregasi Properti Statistik Total ke Node :Pemain (Proposal 5.3) ---
-MATCH (p:Pemain)-[r:BERMAIN_UNTUK]->(:Klub)
+// --- 3.1 Agregasi Properti Statistik Total ke Node Pemain (:Individual) ---
+MATCH (p:Individual)-[:INSTANCE_OF]->(:Class {name:'Pemain'})
+MATCH (p)-[r:BERMAIN_UNTUK]->(:Individual)
 WITH p,
      sum(r.jumlahTampil)     AS totalTampil,
      sum(r.jumlahStarter)    AS totalStarter,
@@ -41,31 +43,44 @@ SET p.jumlahTampil     = totalTampil,
                            ELSE 'tidakBerlaku'
                          END;
 
-// --- 3.2 Agregasi Properti Kiper Khusus pada Node :Pemain ---
-MATCH (p:Pemain)-[r:BERMAIN_UNTUK]->(:Klub)
+// --- 3.2 Agregasi Properti Kiper Khusus pada Node Pemain (:Individual) ---
+MATCH (p:Individual)-[:INSTANCE_OF]->(:Class {name:'Pemain'})
+MATCH (p)-[r:BERMAIN_UNTUK]->(:Individual)
 WHERE r.penyelamatan IS NOT NULL
 WITH p,
-     sum(r.penyelamatan) AS totalSaves,
-     sum(r.cleanSheet)   AS totalCS,
+     sum(r.penyelamatan)           AS totalSaves,
+     sum(r.cleanSheet)             AS totalCS,
      avg(r.persentasePenyelamatan) AS avgSavePct
 SET p.penyelamatan           = totalSaves,
     p.cleanSheet             = totalCS,
     p.persentasePenyelamatan = CASE WHEN avgSavePct IS NOT NULL THEN round(avgSavePct * 10) / 10.0 ELSE null END;
 
 // --- 3.3 Materialisasi Aturan A8 (KlubProduktif & KlubKurangProduktif) ---
-// Total gol >= 40 -> :KlubProduktif | < 25 -> :KlubKurangProduktif | 25..39 -> tidak diklasifikasi
-MATCH (k:Klub)<-[r:BERMAIN_UNTUK]-(:Pemain)
-WITH k, sum(r.gol) AS totalGolKlub
+// Hapus relasi lama agar idempotent saat data berubah
+MATCH (:Individual)-[old:INSTANCE_OF]->(c:Class)
+WHERE c.name IN ['KlubProduktif', 'KlubKurangProduktif']
+DELETE old;
+
+// Total gol >= 40 -> INSTANCE_OF KlubProduktif | < 25 -> INSTANCE_OF KlubKurangProduktif
+MATCH (cProd:Class {name:'KlubProduktif'}),
+      (cKurang:Class {name:'KlubKurangProduktif'})
+WITH cProd, cKurang
+MATCH (k:Individual)-[:INSTANCE_OF]->(:Class {name:'Klub'})
+MATCH (k)<-[r:BERMAIN_UNTUK]-(:Individual)
+WITH k, sum(r.gol) AS totalGolKlub, cProd, cKurang
 SET k.totalGol = totalGolKlub
-FOREACH (_ IN CASE WHEN totalGolKlub >= 40 THEN [1] ELSE [] END | SET k:KlubProduktif)
-FOREACH (_ IN CASE WHEN totalGolKlub < 25  THEN [1] ELSE [] END | SET k:KlubKurangProduktif);
+FOREACH (_ IN CASE WHEN totalGolKlub >= cProd.minTotalGol THEN [1] ELSE [] END |
+  MERGE (k)-[:INSTANCE_OF]->(cProd)
+)
+FOREACH (_ IN CASE WHEN totalGolKlub <= cKurang.maxTotalGol THEN [1] ELSE [] END |
+  MERGE (k)-[:INSTANCE_OF]->(cKurang)
+);
 
 // --- 3.4 Materialisasi Aturan A6 (Relasi Simetris MITRA_TRANSFER) ---
-// Dua klub berbeda yang berbagi minimal 1 pemain di musim 2025/2026 dihubungkan oleh :MITRA_TRANSFER.
-// (MERGE memakai arah -> dengan syarat k1.nama < k2.nama agar tidak ganda; saat query dibaca tanpa arah.)
-MATCH (k1:Klub)<-[:BERMAIN_UNTUK]-(p:Pemain)-[:BERMAIN_UNTUK]->(k2:Klub)
-WHERE k1.nama < k2.nama
-WITH k1, k2, collect(DISTINCT p.id) AS daftarPemain
+// Konsisten dengan 3b_inferensi_orang2.cypher (k1.name < k2.name, dibaca tak berarah)
+MATCH (k1:Individual)<-[:BERMAIN_UNTUK]-(p:Individual)-[:BERMAIN_UNTUK]->(k2:Individual)
+WHERE k1.name < k2.name
+WITH k1, k2, collect(DISTINCT p.name) AS daftarPemain
 MERGE (k1)-[m:MITRA_TRANSFER]->(k2)
 SET m.jumlahPemain     = size(daftarPemain),
     m.pemainPenghubung = daftarPemain;
