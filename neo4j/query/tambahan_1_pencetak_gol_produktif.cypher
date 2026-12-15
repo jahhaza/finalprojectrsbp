@@ -1,12 +1,13 @@
 // =============================================================================
-// TAMBAHAN 1 — PENCETAK GOL PRODUKTIF (TOTAL GOL >= 15, SELARAS DENGAN PROLOG)
-// Kelompok 14 dan 15 | RSBP — Bagian Statistik (Muhammad Rivaldi Sholihin)
+// TAMBAHAN 1 - PENCETAK GOL PRODUKTIF (TOTAL GOL >= 15, POLA TM-09)
+// Kelompok 14 dan 15 | RSBP - Bagian Statistik (Muhammad Rivaldi Sholihin)
 // =============================================================================
 
-MATCH (p:Pemain)-[r:BERMAIN_UNTUK]->(k:Klub)-[:BERKOMPETISI_DI_LIGA]->(l:LigaDomestik)
+MATCH (p:Individual)-[:INSTANCE_OF]->(:Class {name:'Pemain'})
 WHERE p.gol >= 15
-WITH p, collect(DISTINCT k.nama) AS klubBermain, collect(DISTINCT l.nama) AS ligaBermain
-RETURN p.id AS pemain,
+MATCH (p)-[:BERMAIN_UNTUK]->(k:Individual)-[:BERKOMPETISI_DI_LIGA]->(l:Individual)
+WITH p, collect(DISTINCT k.name) AS klubBermain, collect(DISTINCT l.name) AS ligaBermain
+RETURN p.name AS pemain,
        p.gol AS totalGol,
        p.assist AS totalAssist,
        p.gol + p.assist AS kontribusiGA,
