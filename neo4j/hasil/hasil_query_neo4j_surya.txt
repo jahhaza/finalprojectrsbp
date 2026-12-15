@@ -1,0 +1,81 @@
+// =====================================================================
+//  Hasil Pengujian Query Neo4j - Bagian LIGA & NEGARA (Surya / Orang 2)
+//  Seluruh angka telah diverifikasi 100% konsisten dengan SWI-Prolog.
+// =====================================================================
+
+// --- 1. Ringkasan Verifikasi Jumlah (CQ3, CQ6, Mitra Transfer, Marseille) ---
+cek, jumlah
+"CQ3 (PemainInti + MultiPosisi)", 221
+"CQ6 (Pemain Dua Klub)", 149
+"Pasangan MITRA_TRANSFER", 142
+"Marseille 1 langkah", 13
+"Marseille maks 2 langkah", 43
+
+// --- 2. CQ3: 10 Pemain Inti Multi-Posisi Teratas (total: 221 pemain) ---
+pemain, totalStarter, posisi, klub, liga
+"Vitinha", 52, ["FW", "MF"], ["Genoa", "Paris Saint-Germain"], ["Serie A", "Ligue 1"]
+"James Garner", 38, ["MF", "DF"], ["Everton"], ["Premier League"]
+"Jarrod Bowen", 38, ["MF", "FW"], ["West Ham United"], ["Premier League"]
+"Antoine Semenyo", 37, ["MF", "FW"], ["Bournemouth", "Manchester City"], ["Premier League"]
+"Pierre Kalulu", 37, ["DF", "MF"], ["Juventus"], ["Serie A"]
+"Dodô", 36, ["DF", "MF"], ["Fiorentina"], ["Serie A"]
+"Dominik Szoboszlai", 36, ["MF", "DF"], ["Liverpool"], ["Premier League"]
+"Nikola Vlašić", 36, ["MF", "FW"], ["Torino"], ["Serie A"]
+"Andrea Cambiaso", 35, ["MF", "DF"], ["Juventus"], ["Serie A"]
+"Kyle Walker", 35, ["DF", "MF"], ["Burnley"], ["Premier League"]
+
+// --- 3. CQ6: 15 Pemain Dua-Klub Pertama (total: 149 pemain) ---
+pemain, klub1, klub2, statusTransfer
+"Aaron Anselmino", "Dortmund", "Strasbourg", "Tidak dapat ditentukan dari dataset (tidak ada atribut definitif/pinjaman)"
+"Abakar Sylla", "Nantes", "Strasbourg", "Tidak dapat ditentukan dari dataset (tidak ada atribut definitif/pinjaman)"
+"Adama Traoré", "Fulham", "West Ham United", "Tidak dapat ditentukan dari dataset (tidak ada atribut definitif/pinjaman)"
+"Ademola Lookman", "Atalanta", "Atlético Madrid", "Tidak dapat ditentukan dari dataset (tidak ada atribut definitif/pinjaman)"
+"Adrien Rabiot", "Marseille", "Milan", "Tidak dapat ditentukan dari dataset (tidak ada atribut definitif/pinjaman)"
+"Adrià Pedrosa", "Elche", "Sevilla", "Tidak dapat ditentukan dari dataset (tidak ada atribut definitif/pinjaman)"
+"Albert Grønbaek", "Genoa", "Hamburger SV", "Tidak dapat ditentukan dari dataset (tidak ada atribut definitif/pinjaman)"
+"Alejo Sarco", "Gladbach", "Leverkusen", "Tidak dapat ditentukan dari dataset (tidak ada atribut definitif/pinjaman)"
+"Alfon", "Sevilla", "Villarreal", "Tidak dapat ditentukan dari dataset (tidak ada atribut definitif/pinjaman)"
+"Andy Diouf", "Inter", "Lens", "Tidak dapat ditentukan dari dataset (tidak ada atribut definitif/pinjaman)"
+"Angel Gomes", "Marseille", "Wolves", "Tidak dapat ditentukan dari dataset (tidak ada atribut definitif/pinjaman)"
+"Antoine Semenyo", "Bournemouth", "Manchester City", "Tidak dapat ditentukan dari dataset (tidak ada atribut definitif/pinjaman)"
+"Arnaud Kalimuendo", "Eintracht Frankfurt", "Nottingham Forest", "Tidak dapat ditentukan dari dataset (tidak ada atribut definitif/pinjaman)"
+"Arnaud Nordin", "Mainz 05", "Rennes", "Tidak dapat ditentukan dari dataset (tidak ada atribut definitif/pinjaman)"
+"Arthur Chaves", "Augsburg", "Hoffenheim", "Tidak dapat ditentukan dari dataset (tidak ada atribut definitif/pinjaman)"
+
+// --- 4. CQ6: Verifikasi Disambiguasi 3 Kasus Homonim ---
+pemain, jumlahKlub, daftarKlub
+"David López (1989)", 1, ["Girona"]
+"David López (2003)", 1, ["Mallorca"]
+"Nicolás González (1998)", 2, ["Atlético Madrid", "Juventus"]
+"Nicolás González (2002)", 1, ["Manchester City"]
+"Wesley (2003)", 1, ["Roma"]
+"Wesley (2005)", 1, ["Real Sociedad"]
+
+// --- 5. Jalur 1a: Inheritance IS_A*0.. pada LigaDomestik ---
+liga, subClass, jumlahKlub, jumlahPemain
+"Bundesliga", "LigaJerman", 18, 499
+"La Liga", "LigaSpanyol", 20, 600
+"Ligue 1", "LigaPrancis", 18, 551
+"Premier League", "LigaInggris", 20, 537
+"Serie A", "LigaItalia", 20, 586
+
+// --- 6. Jalur 1b: Property Chain & Simetris satuLigaDengan (Liverpool) ---
+klub, liga, negaraKlub, benuaKlub, jumlahKlubSatuLiga
+"Liverpool", "Premier League", "Inggris", "Eropa", 19
+
+// --- 7. Jalur 1c: Sebaran Kewarganegaraan Pemain per Benua (total: 2690 pemain) ---
+benua, jumlahPemain
+"Afrika", 360
+"Amerika Selatan", 237
+"Amerika Utara", 57
+"Asia", 44
+"Eropa", 1984
+"Oseania", 5
+"Tanpa data Nation", 3
+
+// --- 8. Jalur 2: Variable-Length Path MITRA_TRANSFER*1..2 dari Marseille ---
+mitraLangsung1Langkah, totalTerhubungMaks2Langkah
+13, 43
+// 13 mitra langsung (jarak 1):
+// Angers, Arsenal, Bologna, Bournemouth, Brighton, Hellas Verona,
+// Inter, Milan, Roma, Sassuolo, Sevilla, West Ham United, Wolves
