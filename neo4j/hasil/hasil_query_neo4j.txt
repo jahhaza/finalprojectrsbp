@@ -1,67 +1,183 @@
 =============================================================================
-HASIL QUERY NEO4J CYPHER — BAGIAN STATISTIK, CQ2, & CQ5
+HASIL EKSEKUSI QUERY NEO4J CYPHER — BAGIAN STATISTIK, CQ2, & CQ5
 Kelompok 14 dan 15 | RSBP — Muhammad Rivaldi Sholihin (5025241188)
-Catatan: Ringkasan hasil referensi terverifikasi terhadap statistik_kb.csv &
-         SWI-Prolog. Setelah menjalankan query di Neo4j AuraDB, Anda dapat
-         menyimpan/menempelkan ekspor tabel langsung dari AuraDB ke file ini.
+Engine   : Neo4j AuraDB (Instance: Football_statistics, Cypher 25)
 =============================================================================
 
-[0] Verifikasi Data (neo4j/query/0_verifikasi_data.cypher)
-- jumlahPemain                : 2690
-- jumlahKlub                  : 96
-- jumlahLiga                  : 5
-- jumlahCatatanBermain        : 2839
-- jumlahPasanganMitraTransfer : 142
+[0] VERIFIKASI JUMLAH DATA (neo4j/query/0_verifikasi_data.cypher)
++--------------+------------+------------+----------------------+-----------------------------+
+| jumlahPemain | jumlahKlub | jumlahLiga | jumlahCatatanBermain | jumlahPasanganMitraTransfer |
++--------------+------------+------------+----------------------+-----------------------------+
+|         2690 |         96 |          5 |                 2839 |                         142 |
++--------------+------------+------------+----------------------+-----------------------------+
 
 -----------------------------------------------------------------------------
 
-[1] CQ2 — Klub Produktif di Serie A (Total Gol >= 40) (neo4j/query/CQ2_query.cypher)
-Total klub memenuhi: 14
- 1. Inter          (85 gol) - KlubProduktif
- 2. Como           (64 gol) - KlubProduktif
- 3. Juventus       (59 gol) - KlubProduktif
- 4. Roma           (59 gol) - KlubProduktif
- 5. Napoli         (57 gol) - KlubProduktif
- 6. Milan          (53 gol) - KlubProduktif
- 7. Atalanta       (50 gol) - KlubProduktif
- 8. Bologna        (47 gol) - KlubProduktif
- 9. Sassuolo       (45 gol) - KlubProduktif
-10. Udinese        (44 gol) - KlubProduktif
-11. Torino         (42 gol) - KlubProduktif
-12. Genoa          (41 gol) - KlubProduktif
-13. Cagliari       (40 gol) - KlubProduktif
-14. Fiorentina     (40 gol) - KlubProduktif
+[1A] CQ2 — KLUB PRODUKTIF DI SERIE A (TOTAL GOL >= 40) (Versi A: Agregasi Dinamis)
+Sumber: neo4j/query/CQ2_query.cypher | 14 records (completed after 51 ms)
++----+---------------+----------+--------------+---------------+
+| No | klub          | totalGol | jumlahPemain | kategoriA8    |
++----+---------------+----------+--------------+---------------+
+|  1 | Inter         |       85 |           29 | KlubProduktif |
+|  2 | Como          |       64 |           24 | KlubProduktif |
+|  3 | Juventus      |       59 |           27 | KlubProduktif |
+|  4 | Roma          |       59 |           29 | KlubProduktif |
+|  5 | Napoli        |       57 |           29 | KlubProduktif |
+|  6 | Milan         |       53 |           26 | KlubProduktif |
+|  7 | Atalanta      |       50 |           27 | KlubProduktif |
+|  8 | Bologna       |       47 |           30 | KlubProduktif |
+|  9 | Sassuolo      |       45 |           34 | KlubProduktif |
+| 10 | Udinese       |       44 |           30 | KlubProduktif |
+| 11 | Torino        |       42 |           30 | KlubProduktif |
+| 12 | Genoa         |       41 |           36 | KlubProduktif |
+| 13 | Cagliari      |       40 |           31 | KlubProduktif |
+| 14 | Fiorentina    |       40 |           34 | KlubProduktif |
++----+---------------+----------+--------------+---------------+
 
-Audit A8 Serie A lainnya:
-- Tidak Diklasifikasi (25-39 gol): Lazio (39), Cremonese (32), Lecce (28), Parma (26), Pisa (25)
-- KlubKurangProduktif (< 25 gol) : Hellas Verona (24)
+[1B] CQ2 — AUDIT ATURAN A8 SELURUH KLUB SERIE A (20 KLUB)
+Sumber: neo4j/query/CQ2_query.cypher | 20 records (completed after 34 ms)
++----+---------------+----------+-----------------------------+
+| No | klub          | totalGol | klasifikasiA8               |
++----+---------------+----------+-----------------------------+
+|  1 | Inter         |       85 | KlubProduktif (>=40)        |
+|  2 | Como          |       64 | KlubProduktif (>=40)        |
+|  3 | Juventus      |       59 | KlubProduktif (>=40)        |
+|  4 | Roma          |       59 | KlubProduktif (>=40)        |
+|  5 | Napoli        |       57 | KlubProduktif (>=40)        |
+|  6 | Milan         |       53 | KlubProduktif (>=40)        |
+|  7 | Atalanta      |       50 | KlubProduktif (>=40)        |
+|  8 | Bologna       |       47 | KlubProduktif (>=40)        |
+|  9 | Sassuolo      |       45 | KlubProduktif (>=40)        |
+| 10 | Udinese       |       44 | KlubProduktif (>=40)        |
+| 11 | Torino        |       42 | KlubProduktif (>=40)        |
+| 12 | Genoa         |       41 | KlubProduktif (>=40)        |
+| 13 | Cagliari      |       40 | KlubProduktif (>=40)        |
+| 14 | Fiorentina    |       40 | KlubProduktif (>=40)        |
+| 15 | Lazio         |       39 | Tidak Diklasifikasi (25-39) |
+| 16 | Cremonese     |       32 | Tidak Diklasifikasi (25-39) |
+| 17 | Lecce         |       28 | Tidak Diklasifikasi (25-39) |
+| 18 | Parma         |       26 | Tidak Diklasifikasi (25-39) |
+| 19 | Pisa          |       25 | Tidak Diklasifikasi (25-39) |
+| 20 | Hellas Verona |       24 | KlubKurangProduktif (<25)   |
++----+---------------+----------+-----------------------------+
 
 -----------------------------------------------------------------------------
 
-[2] CQ5 — Rantai Mitra Transfer Marseille (Maks. 2 Langkah) (neo4j/query/CQ5_query.cypher)
-Total klub unik terhubung: 43
-- Langkah 1 (13 klub):
-  Angers, Arsenal, Bologna, Bournemouth, Brighton, Hellas Verona, Inter,
-  Milan, Roma, Sassuolo, Sevilla, West Ham United, Wolves
-- Langkah 2 saja (30 klub):
-  Aston Villa, Atalanta, Burnley, Cagliari, Celta Vigo, Crystal Palace,
-  Dortmund, Elche, Fiorentina, Fulham, Genoa, Girona, Juventus, Lazio,
-  Lecce, Lens, Levante, Leverkusen, Mallorca, Manchester City, Monaco,
-  Napoli, Paris FC, Pisa, RB Leipzig, Rennes, Torino, Udinese, Valencia,
-  Villarreal
+[2A] CQ5 — RANTAI MITRA TRANSFER MARSEILLE MAKS. 2 LANGKAH (Versi A: Tabel Lengkap)
+Sumber: neo4j/query/CQ5_query.cypher | 43 records (completed after 104 ms)
++----+---------+-----------------+----------------+--------------------------------------------------+
+| No | Langkah | klubTujuan      | liga           | contohJalur                                      |
++----+---------+-----------------+----------------+--------------------------------------------------+
+|  1 |       1 | Angers          | Ligue 1        | ["Marseille", "Angers"]                          |
+|  2 |       1 | Arsenal         | Premier League | ["Marseille", "Arsenal"]                         |
+|  3 |       1 | Bologna         | Serie A        | ["Marseille", "Bologna"]                         |
+|  4 |       1 | Bournemouth     | Premier League | ["Marseille", "Milan", "Bournemouth"]            |
+|  5 |       1 | Brighton        | Premier League | ["Marseille", "Brighton"]                        |
+|  6 |       1 | Hellas Verona   | Serie A        | ["Marseille", "Hellas Verona"]                   |
+|  7 |       1 | Inter           | Serie A        | ["Marseille", "Inter"]                           |
+|  8 |       1 | Milan           | Serie A        | ["Marseille", "West Ham United", "Milan"]        |
+|  9 |       1 | Roma            | Serie A        | ["Marseille", "Roma"]                            |
+| 10 |       1 | Sassuolo        | Serie A        | ["Marseille", "Sassuolo"]                        |
+| 11 |       1 | Sevilla         | La Liga        | ["Marseille", "Sevilla"]                         |
+| 12 |       1 | West Ham United | Premier League | ["Marseille", "West Ham United"]                 |
+| 13 |       1 | Wolves          | Premier League | ["Marseille", "Wolves"]                          |
+| 14 |       2 | Aston Villa     | Premier League | ["Marseille", "Roma", "Aston Villa"]             |
+| 15 |       2 | Atalanta        | Serie A        | ["Marseille", "Milan", "Atalanta"]               |
+| 16 |       2 | Burnley         | Premier League | ["Marseille", "West Ham United", "Burnley"]      |
+| 17 |       2 | Cagliari        | Serie A        | ["Marseille", "Bologna", "Cagliari"]             |
+| 18 |       2 | Celta Vigo      | La Liga        | ["Marseille", "Wolves", "Celta Vigo"]            |
+| 19 |       2 | Crystal Palace  | Premier League | ["Marseille", "Wolves", "Crystal Palace"]        |
+| 20 |       2 | Dortmund        | Bundesliga     | ["Marseille", "Brighton", "Dortmund"]            |
+| 21 |       2 | Elche           | La Liga        | ["Marseille", "Sevilla", "Elche"]                |
+| 22 |       2 | Fiorentina      | Serie A        | ["Marseille", "Bologna", "Fiorentina"]           |
+| 23 |       2 | Fulham          | Premier League | ["Marseille", "West Ham United", "Fulham"]       |
+| 24 |       2 | Genoa           | Serie A        | ["Marseille", "Roma", "Genoa"]                   |
+| 25 |       2 | Girona          | La Liga        | ["Marseille", "Wolves", "Girona"]                |
+| 26 |       2 | Juventus        | Serie A        | ["Marseille", "Bologna", "Juventus"]             |
+| 27 |       2 | Lazio           | Serie A        | ["Marseille", "West Ham United", "Lazio"]        |
+| 28 |       2 | Lecce           | Serie A        | ["Marseille", "Sassuolo", "Lecce"]               |
+| 29 |       2 | Lens            | Ligue 1        | ["Marseille", "Inter", "Lens"]                   |
+| 30 |       2 | Levante         | La Liga        | ["Marseille", "Angers", "Levante"]               |
+| 31 |       2 | Leverkusen      | Bundesliga     | ["Marseille", "Arsenal", "Leverkusen"]           |
+| 32 |       2 | Mallorca        | La Liga        | ["Marseille", "Angers", "Mallorca"]              |
+| 33 |       2 | Manchester City | Premier League | ["Marseille", "Bournemouth", "Manchester City"]  |
+| 34 |       2 | Monaco          | Ligue 1        | ["Marseille", "Sevilla", "Monaco"]               |
+| 35 |       2 | Napoli          | Serie A        | ["Marseille", "Hellas Verona", "Napoli"]         |
+| 36 |       2 | Paris FC        | Ligue 1        | ["Marseille", "Wolves", "Paris FC"]              |
+| 37 |       2 | Pisa            | Serie A        | ["Marseille", "Sassuolo", "Pisa"]                |
+| 38 |       2 | RB Leipzig      | Bundesliga     | ["Marseille", "Brighton", "RB Leipzig"]          |
+| 39 |       2 | Rennes          | Ligue 1        | ["Marseille", "Angers", "Rennes"]                |
+| 40 |       2 | Torino          | Serie A        | ["Marseille", "Hellas Verona", "Torino"]         |
+| 41 |       2 | Udinese         | Serie A        | ["Marseille", "Hellas Verona", "Udinese"]        |
+| 42 |       2 | Valencia        | La Liga        | ["Marseille", "West Ham United", "Valencia"]     |
+| 43 |       2 | Villarreal      | La Liga        | ["Marseille", "Sevilla", "Villarreal"]           |
++----+---------+-----------------+----------------+--------------------------------------------------+
+
+[2B] CQ5 — RINGKASAN JUMLAH PER LANGKAH (Versi B)
+Sumber: neo4j/query/CQ5_query.cypher | 2 records (completed after 62 ms)
+- langkahTerpendek = 1 | jumlahKlub = 13
+  daftarKlub: ["Wolves", "Sevilla", "West Ham United", "Roma", "Milan", "Sassuolo",
+               "Angers", "Inter", "Bournemouth", "Hellas Verona", "Arsenal", "Brighton", "Bologna"]
+- langkahTerpendek = 2 | jumlahKlub = 30
+  daftarKlub: ["Celta Vigo", "Girona", "Paris FC", "Crystal Palace", "Levante", "Rennes",
+               "Mallorca", "Lens", "Villarreal", "Monaco", "Elche", "Manchester City",
+               "Leverkusen", "Torino", "Valencia", "Napoli", "Udinese", "Aston Villa",
+               "Genoa", "Atalanta", "Fulham", "Pisa", "Lecce", "Burnley", "Lazio",
+               "Juventus", "Cagliari", "Fiorentina", "Dortmund", "RB Leipzig"]
+Total klub unik: 43 (identik dengan SWI-Prolog).
 
 -----------------------------------------------------------------------------
 
-[3] Tambahan 1 — Pencetak Gol Produktif (Total Gol >= 15)
-    (neo4j/query/tambahan_1_pencetak_gol_produktif.cypher)
-Total pemain memenuhi: 24 pemain
-Top 5: Harry Kane (36), Erling Haaland (27), Kylian Mbappé (25),
-       Vedat Muriqi (23), Igor Thiago (22)
+[3] TAMBAHAN 1 — PENCETAK GOL PRODUKTIF (TOTAL GOL >= 15, SELARAS DENGAN PROLOG)
+Sumber: neo4j/query/tambahan_1_pencetak_gol_produktif.cypher | 24 records (completed after 86 ms)
++----+--------------------+-----+-----+----+-------+-----+-----+-----------------------------------+-------------------------------+
+| No | pemain             | Gol | Ast | GA | Menit | Sh  | SoT | klubBermain                       | ligaBermain                   |
++----+--------------------+-----+-----+----+-------+-----+-----+-----------------------------------+-------------------------------+
+|  1 | Harry Kane         |  36 |   5 | 41 |  2377 | 119 |  67 | ["Bayern Munich"]                 | ["Bundesliga"]                |
+|  2 | Erling Haaland     |  27 |   8 | 35 |  2953 | 126 |  59 | ["Manchester City"]               | ["Premier League"]            |
+|  3 | Kylian Mbappé      |  25 |   5 | 30 |  2599 | 146 |  63 | ["Real Madrid"]                   | ["La Liga"]                   |
+|  4 | Vedat Muriqi       |  23 |   1 | 24 |  3128 | 114 |  50 | ["Mallorca"]                      | ["La Liga"]                   |
+|  5 | Igor Thiago        |  22 |   1 | 23 |  3282 |  84 |  43 | ["Brentford"]                     | ["Premier League"]            |
+|  6 | Esteban Lepaul     |  21 |   5 | 26 |  2685 |  87 |  38 | ["Angers", "Rennes"]              | ["Ligue 1"]                   |
+|  7 | Deniz Undav        |  19 |   7 | 26 |  2241 | 124 |  46 | ["Stuttgart"]                     | ["Bundesliga"]                |
+|  8 | Donyell Malen      |  18 |   3 | 21 |  2123 |  97 |  40 | ["Aston Villa", "Roma"]           | ["Premier League", "Serie A"] |
+|  9 | Lautaro Martínez   |  17 |   6 | 23 |  2159 |  92 |  39 | ["Inter"]                         | ["Serie A"]                   |
+| 10 | Antoine Semenyo    |  17 |   4 | 21 |  3195 |  83 |  41 | ["Bournemouth", "Manchester City"]| ["Premier League"]            |
+| 11 | Serhou Guirassy    |  17 |   1 | 18 |  2337 |  84 |  40 | ["Dortmund"]                      | ["Bundesliga"]                |
+| 12 | Ante Budimir       |  17 |   0 | 17 |  2938 | 103 |  41 | ["Osasuna"]                       | ["La Liga"]                   |
+| 13 | Lamine Yamal       |  16 |  11 | 27 |  2262 | 117 |  37 | ["Barcelona"]                     | ["La Liga"]                   |
+| 14 | Mason Greenwood    |  16 |   7 | 23 |  2462 | 116 |  48 | ["Marseille"]                     | ["Ligue 1"]                   |
+| 15 | Vinicius Júnior    |  16 |   5 | 21 |  2815 | 100 |  46 | ["Real Madrid"]                   | ["La Liga"]                   |
+| 16 | Ollie Watkins      |  16 |   3 | 19 |  2839 |  83 |  38 | ["Aston Villa"]                   | ["Premier League"]            |
+| 17 | Patrik Schick      |  16 |   3 | 19 |  1988 |  72 |  34 | ["Leverkusen"]                    | ["Bundesliga"]                |
+| 18 | Ferrán Torres      |  16 |   2 | 18 |  1965 |  69 |  37 | ["Barcelona"]                     | ["La Liga"]                   |
+| 19 | Joaquín Panichelli |  16 |   1 | 17 |  2193 |  58 |  31 | ["Strasbourg"]                    | ["Ligue 1"]                   |
+| 20 | Michael Olise      |  15 |  19 | 34 |  2316 | 102 |  50 | ["Bayern Munich"]                 | ["Bundesliga"]                |
+| 21 | Luis Díaz          |  15 |  14 | 29 |  2447 |  88 |  37 | ["Bayern Munich"]                 | ["Bundesliga"]                |
+| 22 | João Pedro         |  15 |   5 | 20 |  2661 |  73 |  28 | ["Chelsea"]                       | ["Premier League"]            |
+| 23 | Mikel Oyarzabal    |  15 |   4 | 19 |  2710 |  79 |  36 | ["Real Sociedad"]                 | ["La Liga"]                   |
+| 24 | Morgan Gibbs-White |  15 |   4 | 19 |  3097 |  83 |  32 | ["Nottingham Forest"]             | ["Premier League"]            |
++----+--------------------+-----+-----+----+-------+-----+-----+-----------------------------------+-------------------------------+
 
 -----------------------------------------------------------------------------
 
-[4] Tambahan 2 — Audit Properti Statistik Kiper & catatanData
-    (neo4j/query/tambahan_2_audit_statistik_kiper.cypher)
-- tidakBerlaku : 2645 catatan (pemain non-kiper)
-- tercatat     : 190 catatan (kiper dengan Saves, Save%, CS lengkap)
-- tidakAda     : 4 catatan (kiper dengan Save% NaN / 0 tembakan tepat sasaran)
+[4A] TAMBAHAN 2 — DISTRIBUSI statusDataKiper (catatanData) PADA :BERMAIN_UNTUK
+Sumber: neo4j/query/tambahan_2_audit_statistik_kiper.cypher | 3 records (completed after 23 ms)
++-----------------+---------------+
+| statusDataKiper | jumlahCatatan |
++-----------------+---------------+
+| tidakBerlaku    |          2645 |
+| tercatat        |           190 |
+| tidakAda        |             4 |
++-----------------+---------------+
+
+[4B] TAMBAHAN 2 — DAFTAR 4 KIPER DENGAN catatanData = 'tidakAda' (Save% null)
+Sumber: neo4j/query/tambahan_2_audit_statistik_kiper.cypher | 4 records (completed after 37 ms)
++----+---------------------------+-------------------+----+-------+-------+---------+----+
+| No | pemain                    | klub              | mp | menit | saves | savePct | cs |
++----+---------------------------+-------------------+----+-------+-------+---------+----+
+|  1 | Angus Gunn                | Nottingham Forest |  1 |    45 |     0 | null    |  0 |
+|  2 | Nikita Contini Baranovsky | Napoli            |  1 |    11 |     0 | null    |  1 |
+|  3 | Gioele Zacchi             | Sassuolo          |  1 |     8 |     0 | null    |  0 |
+|  4 | Luca Lezzerini            | Fiorentina        |  1 |     4 |     0 | null    |  0 |
++----+---------------------------+-------------------+----+-------+-------+---------+----+
