@@ -11,7 +11,7 @@
 ## 1. Profil dan Prapemrosesan Dataset
 
 ### 1.1 Ringkasan Sumber Data
-Sumber data utama adalah `players_data_light-2025_2026.csv` (dataset turunan **FBref** untuk lima liga domestik teratas Eropa musim **2025/2026**). Seluruh data statistik dan relasi dibersihkan oleh skrip `build_kb.py` menjadi `statistik_kb.csv` (serta `prolog/knowledge_base/1_fakta_statistik.pl` dan skrip Cypher Neo4j di `neo4j/database_setup/`).
+Sumber data utama adalah `players_data_light-2025_2026.csv` (dataset turunan **FBref** untuk lima liga domestik teratas Eropa musim **2025/2026**). Seluruh data statistik dan relasi dibersihkan oleh skrip `generate_stats.py` menjadi `statistik_kb.csv` (serta `prolog/knowledge_base/1_fakta_statistik.pl` dan skrip Cypher Neo4j di `neo4j/database_setup/`).
 
 | Metrik Dataset | Nilai |
 | --- | --- |
@@ -238,7 +238,7 @@ Rule `pencetak_gol_produktif(Pemain, TotalGol)` pada SWI-Prolog dan query padana
 
 | File | Fungsi |
 | --- | --- |
-| `build_kb.py` | Skrip generator otomatis dari `players_data_light-2025_2026.csv` |
+| `generate_stats.py` | Skrip generator otomatis dari `players_data_light-2025_2026.csv` |
 | `statistik_kb.csv` | Dataset bersih (2.839 baris, 21 kolom) siap `LOAD CSV` di Neo4j |
 | `prolog/knowledge_base/1_fakta_statistik.pl` | Fakta SWI-Prolog (UTF-8, bebas homonim & bebas warning discontiguous) |
 | `prolog/knowledge_base/2_rules_statistik.pl` | Rule SWI-Prolog: `pencetak_gol_produktif`, A6, A7, A8, CQ2, CQ5, + helper cetak |

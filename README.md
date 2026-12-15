@@ -9,7 +9,7 @@
 
 ```text
 EAS_RSBP/
-├── build_kb.py                                       # Generator otomatis CSV bersih, fakta Prolog, & data inline Neo4j
+├── generate_stats.py                                 # Generator otomatis CSV bersih, fakta Prolog, & data inline Neo4j
 ├── filter_data.py                                    # Skrip bantu penyaringan dataset
 ├── players_data_light-2025_2026.csv                  # Dataset mentah FBref musim 2025/2026
 ├── statistik_kb.csv                                  # Dataset bersih (2.839 baris, 21 kolom)
@@ -52,7 +52,7 @@ EAS_RSBP/
 
 ### 1. Regenerate Artefak Data (Opsional)
 ```powershell
-python build_kb.py
+python generate_stats.py
 ```
 
 ### 2. SWI-Prolog

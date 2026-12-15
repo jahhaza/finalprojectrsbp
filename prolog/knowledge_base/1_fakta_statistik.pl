@@ -1,7 +1,7 @@
 :- encoding(utf8).
 % =============================================================================
 % FAKTA KNOWLEDGE BASE STATISTIK PEMAIN SEPAK BOLA (MUSIM 2025/2026)
-% Kelompok 14 & 15 - RSBP | Auto-generated oleh build_kb.py
+% Kelompok 14 & 15 - RSBP | Auto-generated oleh generate_stats.py
 % Sumber: players_data_light-2025_2026.csv (2.839 catatan, 2.690 pemain, 96 klub)
 % Catatan: 3 pasangan homonim (David López, Nicolás González, Wesley)
 %          didisambiguasi dengan tahun lahir pada PlayerID agar relasi
