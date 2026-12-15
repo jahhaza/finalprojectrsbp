@@ -1,71 +1,93 @@
+=== CQ2: Klub Produktif di Serie A (Total Gol >= 40) ===
+Total klub memenuhi: 14
 
-CQ1 - Pemain Liverpool 2025/2026 dan posisinya
-  Alexander Isak                FW
-  Alexis Mac Allister           MF
-  Alisson                       GK
-  Andrew Robertson              DF
-  Cody Gakpo                    MF,FW
-  Conor Bradley                 DF
-  Curtis Jones                  MF,DF
-  Dominik Szoboszlai            MF,DF
-  Federico Chiesa               MF
-  Florian Wirtz                 MF
-  Freddie Woodman               GK
-  Giorgi Mamardashvili          GK
-  Harvey Elliott                FW,MF
-  Hugo Ekitike                  FW
-  Ibrahima Konaté               DF
-  Jeremie Frimpong              DF,MF
-  Joe Gomez                     DF
-  Milos Kerkez                  DF
-  Mohamed Salah                 MF
-  Rio Ngumoha                   MF
-  Ryan Gravenberch              MF
-  Trey Nyoni                    MF
-  Virgil van Dijk               DF
-  Wataru Endo                   DF
-  Jumlah: 24 pemain
+ 1. Inter (85 gol)
+ 2. Como (64 gol)
+ 3. Roma (59 gol)
+ 4. Juventus (59 gol)
+ 5. Napoli (57 gol)
+ 6. Milan (53 gol)
+ 7. Atalanta (50 gol)
+ 8. Bologna (47 gol)
+ 9. Sassuolo (45 gol)
+10. Udinese (44 gol)
+11. Torino (42 gol)
+12. Genoa (41 gol)
+13. Fiorentina (40 gol)
+14. Cagliari (40 gol)
 
-CQ8 - Pemain Starts 5-19 (bukan Inti, bukan Cadangan)
-  Total pemain             : 2690
-  PemainInti  (>= 20)      : 933
-  PemainCadangan (< 5)     : 741
-  Belum terklasifikasi     : 1016   <- jawaban CQ8
-  Contoh (pemain Liverpool):
-    Alexander Isak              starter 8
-    Andrew Robertson            starter 11
-    Conor Bradley               starter 12
-    Curtis Jones                starter 18
-    Giorgi Mamardashvili        starter 10
-    Jeremie Frimpong            starter 12
-    Joe Gomez                   starter 7
-    Rio Ngumoha                 starter 5
+--- Audit Aturan A8 di Serie A (Rentang Tengah 25-39 & Kurang Produktif < 25) ---
+Tidak diklasifikasi (25-39 gol): [39-Lazio,32-Cremonese,28-Lecce,26-Parma,25-Pisa]
+KlubKurangProduktif (< 25 gol) : [24-Hellas Verona]
+TengahRaw = [32-'Cremonese', 39-'Lazio', 28-'Lecce', 26-'Parma', 25-'Pisa'],
+TengahNaik = [25-'Pisa', 26-'Parma', 28-'Lecce', 32-'Cremonese', 39-'Lazio'],
+Tengah = [39-'Lazio', 32-'Cremonese', 28-'Lecce', 26-'Parma', 25-'Pisa'],
+Kurang = [24-'Hellas Verona'].
 
-  Konsekuensi negasi 'tidak inti => cadangan' (R5):
-  Dicap cadangan oleh NAF  : 1757
-  Padahal cadangan menurut A3: 741
-  Salah klasifikasi        : 1016 pemain
-  Contoh: Curtis Jones -> dicap cadangan oleh NAF, padahal starter 18
 
-Tambahan - inti karena starter digabung lintas klub (R7):
-  Donyell Malen                 [Aston Villa-5,Roma-18]
-  Giovane                       [Hellas Verona-19,Napoli-2]
-  Javi Galán                    [Osasuna-19,Atlético Madrid-1]
-  Junior Mwanga                 [Strasbourg-5,Nantes-15]
-  Jørgen Strand Larsen          [Crystal Palace-12,Wolves-14]
-  Marshall Munetsi              [Paris FC-11,Wolves-9]
-  Martin Satriano               [Getafe-18,Lyon-8]
-  Matteo Prati                  [Torino-7,Cagliari-15]
-  Pascal Groß                   [Dortmund-7,Brighton-18]
-  Sebastiano Luperto            [Cremonese-15,Cagliari-19]
-  Tete Morente                  [Elche-11,Lecce-9]
-  Unai Núñez                    [Hellas Verona-15,Valencia-10]
-  Valentín Castellanos          [Lazio-8,West Ham United-17]
-  Xavi Simons                   [Tottenham Hotspur-19,RB Leipzig-1]
-  Álvaro Núñez                  [Elche-19,Celta Vigo-5]
+=== CQ5: Klub Terhubung dengan Marseille (Maks. 2 Langkah) ===
+Total klub unik: 43 (Langkah 1: 13, Langkah 2 saja: 30)
 
-Tambahan - jejaring rekan (rekursif R9):
-  Mohamed Salah -> Kylian Mbappé : tidak terhubung dalam 3 langkah
-  Ollie Watkins -> Paulo Dybala : 2 langkah
-      lewat Leon Bailey
-      lewat Donyell Malen
+-- Langkah 1 (Mitra Transfer Langsung): --
+ 1. Angers
+ 2. Arsenal
+ 3. Bologna
+ 4. Bournemouth
+ 5. Brighton
+ 6. Hellas Verona
+ 7. Inter
+ 8. Milan
+ 9. Roma
+10. Sassuolo
+11. Sevilla
+12. West Ham United
+13. Wolves
+
+-- Langkah 2 (Melalui 1 Klub Perantara): --
+ 1. Aston Villa
+ 2. Atalanta
+ 3. Burnley
+ 4. Cagliari
+ 5. Celta Vigo
+ 6. Crystal Palace
+ 7. Dortmund
+ 8. Elche
+ 9. Fiorentina
+10. Fulham
+11. Genoa
+12. Girona
+13. Juventus
+14. Lazio
+15. Lecce
+16. Lens
+17. Levante
+18. Leverkusen
+19. Mallorca
+20. Manchester City
+21. Monaco
+22. Napoli
+23. Paris FC
+24. Pisa
+25. RB Leipzig
+26. Rennes
+27. Torino
+28. Udinese
+29. Valencia
+30. Villarreal
+
+--- Contoh Pemain Penghubung Transfer Langsung Marseille (Langkah 1) ---
+  Marseille <-> Angers (via Himad Abdelli)
+  Marseille <-> Arsenal (via Ethan Nwaneri)
+  Marseille <-> Bologna (via Jonathan Rowe)
+  Marseille <-> Bournemouth (via Hamed Junior Traorè)
+  Marseille <-> Brighton (via Matt O'Riley)
+  Marseille <-> Hellas Verona (via Pol Lirola)
+  Marseille <-> Inter (via Benjamin Pavard)
+  Marseille <-> Milan (via Adrien Rabiot)
+  Marseille <-> Roma (via Robinio Vaz)
+  Marseille <-> Sassuolo (via Darryl Bakola)
+  Marseille <-> Sassuolo (via Ulisses Garcia)
+  Marseille <-> Sevilla (via Neal Maupay)
+  Marseille <-> West Ham United (via Nayef Aguerd)
+  Marseille <-> Wolves (via Angel Gomes)
+true.
